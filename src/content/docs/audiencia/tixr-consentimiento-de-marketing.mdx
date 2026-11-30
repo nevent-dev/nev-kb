@@ -1,0 +1,77 @@
+---
+title: Configura el consentimiento de marketing con Tixr
+diataxis: how-to
+modulo: marketing
+nivel: basic
+sinonimos:
+  - "Tixr consentimiento"
+  - "pregunta de consentimiento Tixr"
+  - "formularios de Tixr"
+description: "Indica a Nevent qué pregunta de tus formularios de Tixr recoge el consentimiento de marketing y qué respuesta significa sí, para que cada asistente llegue con el canal correcto."
+sidebar:
+  label: "Tixr: consentimiento de marketing"
+  order: 4
+  badge:
+    text: 'Nuevo'
+    variant: tip
+needs_screenshots: true
+faqs:
+  - q: "¿Qué pasa con los asistentes que Nevent ya leyó antes de configurar la pregunta?"
+    a: "Al guardar la configuración por primera vez, se aplica también a las respuestas que Nevent ya había leído. Si la aplicación no termina en el momento, continúa en la próxima sincronización."
+  - q: "¿Qué pasa si quito la configuración?"
+    a: "Nevent deja de derivar el consentimiento de esa pregunta. Los consentimientos que ya se aplicaron se conservan."
+  - q: "¿Por qué no veo preguntas en la sección Datos de los asistentes?"
+    a: "Las preguntas aparecen cuando Nevent lee tus formularios de Tixr. Si acabas de crear la integración, espera a la primera sincronización."
+---
+
+En los formularios de Tixr, quien compra puede dar los datos de cada asistente. Nevent crea un contacto por cada asistente con un email válido y lo une a su entrada. Si uno de tus formularios incluye una pregunta de consentimiento de marketing, puedes decirle a Nevent cuál es y qué significa cada respuesta: así cada asistente llega con el consentimiento correcto para email, SMS o WhatsApp.
+
+En esta guía verás dónde está esa configuración dentro de la integración de Tixr y cómo asignar las respuestas. Unos 5 minutos.
+
+## Antes de empezar
+
+Necesitas tener la integración de **Tixr** creada en **Configuración › Integraciones**. Si todavía no la tienes, sigue [Conecta tu ticketera](/audiencia/conecta-tu-ticketera): Tixr pide una **clave pública (Client Partner Key)** y una **clave privada (Private Key)**.
+
+![Pantalla Nueva integración de Tixr en Configuración › Integraciones, con la descripción de lo que Nevent lee de Tixr y los campos Clave pública (Client Partner Key) y Clave privada (Private Key), junto al botón Crear integración.](/images/guias/audiencia/tixr-consentimiento-de-marketing/paso-1-alta-integracion-tixr.png)
+
+## Paso 1: Abre la sección Datos de los asistentes
+
+En **Configuración › Integraciones**, abre la integración de Tixr. Dentro, baja hasta la sección **Datos de los asistentes**.
+
+La sección muestra, en columnas, qué preguntas de tus formularios de Tixr **se importan** (nombre, email, teléfono, fecha de nacimiento, código postal y país), cuáles **no se importan** y cuáles **nunca se importan** (documentos de identidad, matrículas y datos del conductor, que Nevent descarta al leerlos).
+
+:::note[Nota]
+Si todavía no aparece ninguna pregunta, verás el aviso «Las preguntas de tus formularios de Tixr aparecerán aquí cuando Nevent lea tus formularios». Vuelve tras la primera sincronización.
+:::
+
+## Paso 2: Elige la pregunta de consentimiento
+
+Dentro de la misma sección está el bloque **Consentimiento de marketing**. Nevent propone como candidata la pregunta de tus formularios que parece recoger el consentimiento; si no es la correcta o quieres otra, usa el desplegable **Elegir pregunta**.
+
+Cada pregunta se muestra con sus opciones de respuesta y cuántas **respuestas** tiene cada una, para que sepas qué estás asignando.
+
+## Paso 3: Asigna el significado de cada respuesta
+
+En la columna **Significado**, indica para cada opción de respuesta qué quiere decir:
+
+| Significado | Efecto |
+|---|---|
+| **Sí** | El asistente que eligió esa opción consiente recibir marketing. |
+| **No** | El asistente que eligió esa opción no consiente. |
+| **Sin asignar** | La opción no cambia el consentimiento. |
+
+En **Canales**, marca a qué canales aplica el consentimiento: **Email**, **SMS** y **WhatsApp** vienen marcados de inicio.
+
+Pulsa **Guardar**. La primera vez verás el aviso de que la configuración se aplicará también a las respuestas que Nevent ya leyó. Si la aplicación no termina en el momento, la pantalla indica que continuará en la próxima sincronización.
+
+## Cómo quitar o cambiar la configuración
+
+- Para cambiar el significado o los canales, edítalos y vuelve a pulsar **Guardar**.
+- Para dejar de usar esa pregunta, pulsa **Quitar consentimiento** y confirma. Los consentimientos ya aplicados se conservan.
+- Si alguien de tu equipo cambió la configuración mientras la editabas, Nevent te avisa de que la configuración cambió y te ofrece **Recargar pregunta**. Recargar descarta tu borrador.
+
+## Siguiente paso
+
+- [Conecta tu ticketera](/audiencia/conecta-tu-ticketera), para dar de alta Tixr si aún no lo has hecho.
+- [Qué datos envía cada ticketera](/audiencia/que-datos-envia-cada-ticketera), para saber qué más llega de Tixr.
+- [Activa tus canales](/entregabilidad/activar-canales), para que el consentimiento se traduzca en envíos.

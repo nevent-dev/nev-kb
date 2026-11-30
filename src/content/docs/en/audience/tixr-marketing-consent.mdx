@@ -1,0 +1,73 @@
+---
+title: Set up marketing consent with Tixr
+diataxis: how-to
+modulo: marketing
+nivel: basic
+description: "Tell Nevent which question in your Tixr forms collects marketing consent and which answer means yes, so that every attendee arrives with the right channel permissions."
+sidebar:
+  label: "Tixr: marketing consent"
+  order: 4
+  badge:
+    text: 'New'
+    variant: tip
+needs_screenshots: true
+faqs:
+  - q: "What happens to attendees Nevent had already read before I set up the question?"
+    a: "When you save the configuration for the first time, it is also applied to the answers Nevent had already read. If the application does not finish right away, it continues on the next sync."
+  - q: "What happens if I remove the configuration?"
+    a: "Nevent stops deriving consent from that question. Consents that were already applied are kept."
+  - q: "Why don't I see any questions in the Attendee data section?"
+    a: "Questions appear once Nevent reads your Tixr forms. If you have just created the integration, wait for the first sync."
+---
+
+In Tixr forms, the buyer can provide the details of each attendee. Nevent creates one contact per attendee with a valid email and links it to their ticket. If one of your forms includes a marketing consent question, you can tell Nevent which one it is and what each answer means: that way every attendee arrives with the right consent for email, SMS or WhatsApp.
+
+In this guide you will see where that setting lives inside the Tixr integration and how to assign the answers. About 5 minutes.
+
+## Before you start
+
+You need the **Tixr** integration created in **Settings › Integrations**. If you do not have it yet, follow [Connect your ticketing platform](/en/audience/connect-your-ticketing-platform/): Tixr asks for a **Client Partner Key** and a **Private Key**.
+
+![New Tixr integration screen in Settings › Integrations, with the description of what Nevent reads from Tixr and the Client Partner Key and Private Key fields, next to the Create integration button.](/images/guias/audiencia/tixr-consentimiento-de-marketing/paso-1-alta-integracion-tixr.png)
+
+## Step 1: Open the Attendee data section
+
+In **Settings › Integrations**, open the Tixr integration. Inside, scroll down to the **Attendee data** section.
+
+The section shows, in columns, which questions of your Tixr forms **are imported** (name, email, phone, date of birth, postal code and country), which ones **are not imported** and which ones **are never imported** (identity documents, licence plates and driver details, which Nevent discards when it reads them).
+
+:::note[Note]
+If no question appears yet, you will see the notice that the questions of your Tixr forms will appear here once Nevent reads your forms. Come back after the first sync.
+:::
+
+## Step 2: Choose the consent question
+
+Inside the same section is the **Marketing consent** block. Nevent proposes as a candidate the question in your forms that looks like it collects consent; if it is not the right one or you want another, use the **Choose question** dropdown.
+
+Each question is shown with its answer options and how many **answers** each one has, so you know what you are assigning.
+
+## Step 3: Assign the meaning of each answer
+
+In the **Meaning** column, state what each answer option means:
+
+| Meaning | Effect |
+|---|---|
+| **Yes** | The attendee who chose that option consents to receive marketing. |
+| **No** | The attendee who chose that option does not consent. |
+| **Unassigned** | The option does not change the consent. |
+
+Under **Channels**, tick which channels the consent applies to: **Email**, **SMS** and **WhatsApp** are ticked by default.
+
+Press **Save**. The first time, you will see the notice that the configuration will also be applied to the answers Nevent had already read. If the application does not finish right away, the screen says it will continue on the next sync.
+
+## How to remove or change the configuration
+
+- To change the meaning or the channels, edit them and press **Save** again.
+- To stop using that question, press **Remove consent** and confirm. Consents that were already applied are kept.
+- If someone on your team changed the configuration while you were editing it, Nevent warns you that the configuration changed and offers **Reload question**. Reloading discards your draft.
+
+## Next step
+
+- [Connect your ticketing platform](/en/audience/connect-your-ticketing-platform/), to set up Tixr if you have not done it yet.
+- [What each provider sends](/en/audience/what-each-ticketing-provider-sends/), to know what else arrives from Tixr.
+- [Activate your channels](/en/deliverability/activate-your-channels/), so that consent turns into sends.
