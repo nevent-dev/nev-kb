@@ -303,6 +303,7 @@ export default defineConfig({
 					label: 'Audience',
 					items: [
 						{ label: 'Import your contacts', link: '/en/audience/import-your-contacts/' },
+						{ label: 'Import artists with your contacts', link: '/en/audience/import-artists/' },
 						{ label: 'Import fields', link: '/en/audience/import-fields/' },
 						{ label: 'A fan\'s profile', link: '/en/audience/manage-a-fan-profile/' },
 						{ label: 'Explore your audience', link: '/en/audience/explore-your-audience/' },
