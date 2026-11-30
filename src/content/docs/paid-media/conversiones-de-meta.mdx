@@ -6,26 +6,27 @@ nivel: pro
 sinonimos:
   - "API de conversiones"
   - "conversiones offline"
-description: "Activa el envío de tus ventas a Meta, revisa qué campañas te venden entradas de verdad y entiende qué hacer si algo no cuadra."
+  - "destino de conversiones"
+  - "conjunto de datos de Meta"
+description: "Da de alta el destino de conversiones en Meta por la vía que te convenga, comprueba que tus ventas se envían y aprende a leer la pantalla que lo resume."
 sidebar:
   badge:
     text: "Nuevo"
     variant: "tip"
   order: 12
-needs_screenshots: true
 faqs:
-  - q: "¿Tengo que activar algo para que mis ventas se envíen a Meta?"
-    a: "Depende de tu cuenta. Si al abrir Publicidad → Conversiones ves la tarjeta «Activa las conversiones en tres pasos», elige el destino en Meta y pulsa «Activar el envío». Si en cambio ves la etiqueta «Conexión activa», ya está funcionando y no tienes que hacer nada."
-  - q: "¿Qué es el destino que me pide elegir el paso 2?"
-    a: "Es el píxel o dataset de tu cuenta publicitaria donde Meta recibirá las ventas. Nevent los lista desde tu propia cuenta de Meta, así que no tienes que buscar ningún código: solo elegir uno de la lista."
+  - q: "¿Necesito tener Meta Ads conectado para enviar mis ventas a Meta?"
+    a: "Ya no. El destino de conversiones es independiente de la cuenta publicitaria. Puedes darlo de alta con un token de acceso o compartiendo tu conjunto de datos con Nevent sin conectar Meta Ads. Conectar la cuenta publicitaria sigue haciendo falta para ver el retorno por campaña."
+  - q: "¿Qué es el destino de conversiones?"
+    a: "Es el conjunto de datos (antes píxel) de Meta al que Nevent envía tus ventas, junto con la credencial que usa para hacerlo. Lo eliges una vez en Publicidad → Conversiones y aparece en la barra superior de esa pantalla mientras está activo."
+  - q: "¿Qué vía elijo?"
+    a: "Si ves Cuenta de Meta, es la recomendada: la autoriza un administrador de tu portfolio y no caduca. Cuenta publicitaria usa un píxel de la cuenta que ya tienes conectada. Token de acceso y Compartido con Nevent sirven cuando no quieres conectar la cuenta publicitaria."
   - q: "¿Puedo dejar de enviar mis ventas a Meta?"
-    a: "Sí. Con el envío activo, al pie de la pantalla de Conversiones aparece «Desactivar envío». Puedes volver a activarlo cuando quieras."
+    a: "Sí. En la barra del destino, pulsa Desactivar. Nevent deja de enviar ventas y, si puede, pide a Meta que retire el acceso. Puedes dar de alta otro destino cuando quieras."
   - q: "¿Esto funciona también con TikTok y Google Ads?"
-    a: "Todavía no. El envío de ventas solo está disponible para Meta. Con TikTok Ads y Google Ads puedes conectar la cuenta y sincronizar audiencias, pero sus campañas no reciben de vuelta tus ventas."
+    a: "Todavía no. El envío de ventas solo está disponible para Meta."
   - q: "El envío aparece como correcto pero las ventas atribuidas están a cero. ¿Está roto?"
     a: "No necesariamente. Que Meta acepte una venta significa que la ha recibido bien; para atribuirla a una campaña necesita además poder relacionarla con alguien que vio o pulsó tu anuncio. Al principio es normal ver envíos aceptados y atribución todavía a cero."
-  - q: "¿Se envían también las entradas que no vende el anuncio?"
-    a: "Sí. Se envía cada venta elegible, venda quien venda la entrada. Es precisamente lo que permite que Meta compare y se quede con las que sí puede atribuir a una campaña suya."
   - q: "¿Qué datos personales de mis compradores salen de Nevent?"
     a: "Los datos que sirven para que Meta reconozca a la persona viajan con hash irreversible (SHA-256), es decir, convertidos en una huella que no se puede deshacer. Solo los identificadores de clic viajan tal cual, porque Meta lo exige así."
 ---
@@ -34,54 +35,104 @@ import YouTube from '../../../components/YouTube.astro';
 
 <YouTube id="-NjMBPBDaPc" title="API de conversiones de Meta en Nevent: mide el ROAS real de tus anuncios" />
 
-Cuando tu cuenta de Meta está conectada, Nevent le devuelve tus ventas de entradas para que Meta pueda decirte qué campañas venden de verdad y no solo cuáles consiguen clics.
+Nevent puede devolver a Meta tus ventas de entradas para que Meta te diga qué campañas venden de verdad y no solo cuáles consiguen clics. Para eso necesitas un **destino de conversiones**: el conjunto de datos de Meta que recibe las ventas y la credencial con la que Nevent se lo envía.
 
-En esta guía activas ese envío, compruebas que está funcionando y aprendes a leer la pantalla que lo resume. Unos 5 minutos.
+En esta guía das de alta el destino por la vía que te convenga, compruebas que el envío funciona y aprendes a leer la pantalla que lo resume. Unos 10 minutos.
 
 ## Antes de empezar
 
-Necesitas la cuenta de **Meta Ads conectada**. Lo compruebas en el paso 1.
+- Tu plan tiene que incluir el **módulo de atribución**. Si no lo incluye, la pantalla de Conversiones te lo indica.
+- **No hace falta** tener la cuenta de Meta Ads conectada para enviar ventas. Sí la necesitas para ver el retorno por campaña: sin ella, la pantalla te pide conectarla.
+- Según la vía que elijas, necesitarás acceso al **Business Manager** de tu empresa o al **Administrador de eventos** de Meta.
 
-No hace falta pegar tokens ni tocar código: Nevent usa la conexión de Meta que ya tienes.
+## Paso 1: Abre la pantalla de Conversiones
 
-## Paso 1: Comprueba que Meta está conectado
+En el menú lateral, entra en **Publicidad** y desde ahí en **Conversiones**. También puedes ir directamente a `/paid-ads/conversions`.
 
-En el menú lateral, entra en **Configuración** y haz clic en **Paid Ads**.
+Lo que encuentres arriba del todo depende de si ya hay un destino:
 
-Verás una tarjeta por plataforma. La de **Meta Ads** debe mostrar el estado **Conectado**, con el nombre de la cuenta y cuándo fue la última sincronización.
+- Si ves una **barra con el conjunto de datos, su ID y la vía** (por ejemplo «Cuenta publicitaria») con la etiqueta **Enviando**, el destino ya está activo. Salta al paso 4.
+- Si ves la tarjeta **Envía tus ventas a Meta** con varias vías para elegir, continúa con el paso 2.
 
-![Pantalla de Configuración Paid Ads en Nevent con Meta Ads en estado Conectado, la cuenta "Nevent - Ad account" y la última sincronización hace 14 minutos, junto a TikTok Ads y Google Ads en estado No conectado](/images/guias/paid-media/conversiones-de-meta/paso-0-ajustes-paid-ads-meta-conectado.png)
+![Pantalla de Conversiones con un destino activo: la barra superior muestra el ID del conjunto de datos, la vía Cuenta publicitaria, la etiqueta Enviando y las acciones Probar, Cambiar y Desactivar. Debajo, los tres indicadores de los últimos 7 días y la tabla de rendimiento por campaña.](/images/guias/paid-media/conversiones-de-meta/paso-2-destino-activo.png)
 
-TikTok Ads y Google Ads aparecen aquí también, pero **el envío de ventas hoy solo funciona con Meta**. Conectarlas te sirve para sincronizar audiencias y ver sus campañas, no para recibir de vuelta tus ventas.
+## Paso 2: Elige la vía
 
-## Paso 2: Abre la pantalla de Conversiones
+La tarjeta **Envía tus ventas a Meta** lista las vías disponibles para tu organización. Solo aparecen las que tu cuenta puede usar, así que puede que no veas todas:
 
-En el menú lateral, entra en **Paid Ads** y desde ahí en **Conversiones**. También puedes ir directamente a `/paid-ads/conversions`.
+| Vía | Qué necesitas | Cuándo usarla |
+|---|---|---|
+| **Cuenta de Meta** (recomendada) | Un administrador del portfolio de tu empresa autoriza a Nevent desde Meta y eliges un conjunto de datos del portfolio. | Siempre que esté disponible: el acceso no caduca. |
+| **Cuenta publicitaria** | Tener Meta Ads conectado en **Configuración › Publicidad**. Eliges un píxel de esa cuenta. | Si ya usas Meta Ads en Nevent y quieres empezar en un minuto. Este envío depende de tu sesión de Meta, que caduca. |
+| **Token de acceso** | El ID del conjunto de datos y un token generado en el Administrador de eventos de Meta. | Si no quieres conectar la cuenta publicitaria o gestionas el conjunto desde otra organización. |
+| **Compartido con Nevent** | Compartir tu conjunto de datos con el portfolio de Nevent y pedirnos que lo activemos. | Si prefieres no manejar tokens y no te importa esperar la confirmación de soporte. |
 
-Lo que encuentres aquí depende de si el envío ya está en marcha:
+![Tarjeta Envía tus ventas a Meta con tres vías disponibles: Cuenta publicitaria con el botón Elegir píxel, Token de acceso con Pegar token y Compartido con Nevent con Indicar conjunto, y el enlace Cancelar al pie.](/images/guias/paid-media/conversiones-de-meta/paso-3-elegir-via.png)
 
-- Si ves la etiqueta **Conexión activa**, tus ventas ya se están enviando. Salta al paso 4.
-- Si ves la tarjeta **Activa las conversiones en tres pasos**, continúa con el paso 3.
-
-![Pantalla de Conversiones de Nevent con el estado Conexión activa, los indicadores de Inversión publicitaria (282,62 euros), Ventas atribuidas (0,00 euros) y Retorno ROAS (0,00), y la tabla de rendimiento por campaña debajo](/images/guias/paid-media/conversiones-de-meta/paso-1-pantalla-conversiones.png)
-
-## Paso 3: Activa el envío
-
-La tarjeta de activación resume los tres pasos y te dice en cuál estás:
-
-1. **Conecta tu cuenta de Meta.** Si el paso 1 te salió bien, aparece ya como **Conectada**.
-2. **Elige el destino en Meta.** Nevent lista los píxeles de tu propia cuenta publicitaria, cada uno con su nombre y su última actividad, para que no tengas que buscar códigos en ningún sitio. Elige el que uses para tus campañas.
-3. **Activa el envío.** Pulsa **Activar el envío**. Desde ese momento, cada venta elegible llega a Meta en menos de un minuto y la pantalla pasa a mostrarte el retorno por campaña.
-
-Está incluido en tu plan y puedes desactivarlo cuando quieras (paso 5).
-
-:::note[Si no aparece ningún píxel]
-Si Nevent no consigue listar los píxeles de tu cuenta, verás un aviso con un botón **Reintentar**. Si sigue sin aparecer ninguno, es que tu cuenta publicitaria aún no tiene uno: créalo en el Administrador de eventos de Meta y vuelve a esta pantalla.
+:::note[Nota]
+Si no aparece ninguna vía, verás un aviso con acceso al chat de soporte. Pasa lo mismo cuando la vía que necesitas no está disponible en ese momento.
 :::
 
-## Paso 4: Lee los tres indicadores
+## Paso 3: Completa el alta
 
-Con el envío activo, la pantalla resume los **últimos 7 días** en tres números:
+Cada vía tiene su propia pantalla. Al terminar, pulsa **Activar el envío** (o **Enviar solicitud** en la vía compartida).
+
+### Cuenta de Meta
+
+Pulsa **Conectar**. Meta te pide iniciar sesión y elegir el portfolio de tu empresa y los conjuntos de datos que quieres compartir con Nevent. De vuelta en Nevent, eliges el conjunto de datos en la lista, que muestra para cada uno su última actividad y si tiene permiso de envío.
+
+Si por error eliges el portfolio de Nevent en lugar del de tu empresa, Nevent te lo indica y tienes que volver a conectar.
+
+### Cuenta publicitaria
+
+Pulsa **Elegir píxel**. Nevent lista los píxeles de tu cuenta publicitaria conectada, cada uno con su ID y su última actividad. Elige el que uses para tus campañas y pulsa **Activar el envío**.
+
+![Pantalla Elige el píxel con cinco píxeles de la cuenta publicitaria conectada, cada uno con su nombre, su ID y la fecha de última actividad, y los botones Cancelar y Activar el envío.](/images/guias/paid-media/conversiones-de-meta/paso-3b-elegir-pixel.png)
+
+Si Nevent no encuentra píxeles en tu cuenta, verás un aviso con **Reintentar**. Si sigue sin aparecer ninguno, créalo en el Administrador de eventos de Meta y vuelve a esta pantalla.
+
+### Token de acceso
+
+Pulsa **Pegar token** y rellena:
+
+- **ID del conjunto de datos**: solo números.
+- **Token**: generado en el Administrador de eventos de Meta. El enlace **Cómo generar el token** te lleva a las instrucciones.
+- **Código de prueba (opcional)**: lo copias en el Administrador de eventos, en el conjunto de datos › **Probar eventos**.
+
+![Formulario Token de acceso con los campos ID del conjunto de datos, Token y Código de prueba (opcional), el enlace Cómo generar el token y los botones Cancelar y Activar el envío.](/images/guias/paid-media/conversiones-de-meta/paso-4-token-de-acceso.png)
+
+Si pones el código de prueba, Nevent envía un evento de prueba a Meta antes de guardar y el destino nace ya verificado. Si no lo pones, el destino queda como **Pendiente de la primera venta** hasta que Meta acepte la primera venta real.
+
+### Compartido con Nevent
+
+Pulsa **Indicar conjunto**. La pantalla te muestra el ID del portfolio de Nevent: en el Business Manager de tu empresa, comparte con él tu conjunto de datos **con permiso para enviar eventos**. Después escribe aquí el ID de ese conjunto y pulsa **Enviar solicitud**.
+
+![Pantalla Compartido con Nevent con las instrucciones para compartir el conjunto de datos con el portfolio de Nevent, cuyo ID aparece en el texto, el campo ID del conjunto de datos y los botones Cancelar y Enviar solicitud.](/images/guias/paid-media/conversiones-de-meta/paso-5-compartido-con-nevent.png)
+
+Hasta que soporte confirma la vinculación, la pantalla muestra **Solicitud enviada** con el ID que escribiste. Cuando se active, verás la barra del destino como en el paso 4.
+
+## Paso 4: Lee la barra del destino
+
+Con el destino activo, la barra superior resume su estado:
+
+| Etiqueta | Qué significa |
+|---|---|
+| **Enviando** | Cada venta elegible llega a Meta en menos de un minuto. |
+| **Pendiente de la primera venta** | El destino está guardado pero Meta aún no ha aceptado ninguna venta real. |
+| **En pausa** | El interruptor global de envío está apagado. |
+| **Atención** | Meta ha rechazado la credencial o el permiso. Mira [Si el destino necesita atención](#si-el-destino-necesita-atención). |
+
+Y tres acciones:
+
+- **Probar**: envía a Meta un evento de prueba sin importe. Te pide el **código de prueba** del conjunto de datos (Administrador de eventos › conjunto de datos › Probar eventos). Sin código no se envía nada.
+- **Cambiar**: vuelve a la tarjeta de vías para dar de alta otro destino.
+- **Desactivar**: deja de enviar ventas.
+
+![Barra del destino con el panel Probar desplegado: el campo Código de prueba, la explicación de dónde copiarlo en el Administrador de eventos y los botones Cancelar y Enviar evento de prueba.](/images/guias/paid-media/conversiones-de-meta/paso-6-probar-evento.png)
+
+## Paso 5: Lee los tres indicadores
+
+Con el destino activo y Meta Ads conectado, la pantalla resume los **últimos 7 días** en tres números:
 
 - **Inversión publicitaria**: lo que te has gastado en anuncios en el periodo.
 - **Ventas atribuidas**: cuánto dinero en entradas ha generado esa inversión, según Meta.
@@ -96,19 +147,28 @@ Dos avisos que verás en la propia pantalla y conviene tomarse en serio:
 
 Es decir: no juzgues una campaña el primer día.
 
-## Paso 5: Comprueba el estado del envío
+:::note[Sin Meta Ads conectado]
+Si diste de alta el destino por token o compartiéndolo con Nevent y no tienes la cuenta publicitaria conectada, las ventas se envían igual, pero esta parte de la pantalla te pide conectar la cuenta para ver el retorno por campaña.
+:::
 
-Al pie de la pantalla aparece un resumen del tipo **"Envío correcto · 1 de 1 ventas aceptadas por Meta en las últimas 24 horas"**. Ese es el dato que te dice si la tubería funciona.
+## Paso 6: Comprueba el estado del envío
 
-Si quieres ver el detalle, pulsa **Ver detalle de envíos**. Solo necesitas esta vista si algo no cuadra. Junto a ese enlace está también **Desactivar envío**, por si en algún momento quieres dejar de mandar tus ventas a Meta.
+Al pie de la pantalla aparece un resumen del tipo **«Envío correcto · 1 de 1 ventas aceptadas por Meta en las últimas 24 horas»**, o **«Sin envíos a Meta en las últimas 24 horas»** si no ha habido ventas. Ese es el dato que te dice si la tubería funciona.
 
-![Detalle de envíos a Meta desplegado en Nevent, con la lista de los 13 datos de coincidencia que se pueden enviar por venta, el aviso de hash SHA-256 y la tabla de registro con una compra aceptada el 27 de agosto](/images/guias/paid-media/conversiones-de-meta/paso-2-detalle-envios.png)
+Si quieres ver el detalle, pulsa **Ver detalle de envíos**. Solo necesitas esta vista si algo no cuadra.
+
+![Detalle de envíos a Meta desplegado en Nevent, con la lista de los 13 datos de coincidencia que se pueden enviar por venta, el aviso de hash SHA-256 y la tabla de registro con una compra aceptada](/images/guias/paid-media/conversiones-de-meta/paso-2-detalle-envios.png)
 
 Ahí encuentras:
 
 - **Los datos de coincidencia** que se envían por venta, hasta 13, según lo que sepas de cada comprador. Cuantos más tengas, más ventas podrá reconocer Meta.
 - **El registro venta a venta**, con su fecha, un identificador de la compra, el estado y el motivo si algo falló.
-- **Enviar evento de prueba**, que verifica la conexión ahí mismo sin que tengas que salir a Meta.
+
+## Si el destino necesita atención
+
+Cuando Meta rechaza la credencial o el permiso, la barra pasa a **Atención** y te dice qué ha pasado y desde cuándo no se envían ventas, con el código y el subcódigo de Meta por si hablas con soporte. Junto al aviso tienes la acción que arregla esa vía (volver a conectar, pegar otro token, conectar la cuenta publicitaria o indicar de nuevo el conjunto), además de **Comprobar de nuevo** cuando la vía lo permite, **Probar** y **Desactivar**.
+
+En la vía compartida con Nevent, si el fallo está en el acceso de Nevent, el aviso te lleva al chat de soporte.
 
 ## Si el envío es correcto pero las ventas atribuidas están a cero
 
@@ -123,9 +183,9 @@ Que Meta **acepte** una venta significa solo que la ha recibido y la entiende. P
 
 Si el registro muestra ventas **rechazadas** con un motivo, ahí sí hay algo que corregir: escríbenos con ese motivo delante.
 
-## Qué hacer con esto
+## Cómo desactivar el envío
 
-Cuando lleves un par de semanas con datos, compara el retorno por campaña de esta pantalla con el que te da Meta Ads Manager. La diferencia entre ambos es justo lo que Meta no veía antes, y es la que te dice dónde estabas invirtiendo a ciegas. Lo explicamos en [por qué tu CPA real no es el que ves en Meta](/paid-media/por-que-tu-cpa-real-no-es-el-que-ves-en-meta).
+En la barra del destino, pulsa **Desactivar**. Nevent deja de enviar ventas de inmediato. Si la vía lo permite, además pide a Meta que retire el acceso de Nevent y te lo confirma en pantalla; si no, te deja el enlace para retirarlo tú desde Meta. Puedes dar de alta otro destino cuando quieras desde la misma pantalla.
 
 ## Siguiente paso
 
