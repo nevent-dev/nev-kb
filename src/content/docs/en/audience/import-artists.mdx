@@ -1,0 +1,158 @@
+---
+title: Import artists with your contacts
+diataxis: how-to
+modulo: marketing
+nivel: basic
+description: "Bring the artists each fan has seen or likes in the same contact file, review them against your catalogue and undo the import if you need to."
+sidebar:
+  order: 2
+  badge:
+    text: 'New'
+    variant: tip
+faqs:
+  - q: "How do I put several artists in the same cell?"
+    a: "Separate them with commas and wrap the cell in quotes, for example \"Rosalía, Bad Bunny\". Nevent reads each name separately."
+  - q: "What happens to names it does not recognise?"
+    a: "They stay in the “To review” group of the Review artists step. You can pick an artist from your catalogue, create it or mark it as “Do not import”. If you continue without deciding, those names are not imported, but the contacts are."
+  - q: "Can I undo the artists of an import?"
+    a: "Yes. In the import history, press “Remove artists” on that import. Only the artist relationships added by the file are removed; the contacts and their other relationships are kept."
+---
+
+Besides email, name or phone, your contact file can carry one or two **artist** columns: which artists each fan has attended and which ones they like. Nevent matches them against your artist catalogue, lets you review the names it does not recognise and saves each relationship in the fan's profile.
+
+In this guide you will see how to prepare those columns, how the **Review artists** step of the import wizard works and how to remove the artists of an import if you make a mistake. About 10 minutes.
+
+## Before you start
+
+Start from the guide [Import your contacts](/en/audience/import-your-contacts/): the file, the column mapping and the consent work the same way. Only the artist-related parts change here.
+
+In your CSV or Excel file, add one column per type of relationship you want to import:
+
+- One column with the artists the contact **has attended**.
+- One column with the artists they **like**.
+
+If a contact has several artists in the same column, separate them with commas and wrap the cell in quotes:
+
+```csv
+email,name,artists_attended,artists_liked
+ana@example.com,Ana,"Rosalía, Bad Bunny",C. Tangana
+luis@example.com,Luis,Bad Bunny,Rosalía
+```
+
+:::tip[Tip]
+Write the names as they appear in your Nevent artist catalogue. The closer they match, the fewer names you will have to review by hand in step 2.
+:::
+
+## Step 1: Map the artist columns
+
+In the side menu go to **Fans**, press **Import fans** and upload your file as in any import.
+
+On the **Field mapping** screen, open the **Nevent field** dropdown of each artist column. Inside the **Artists** group you have two options:
+
+- **Artists attended**
+- **Artists liked**
+
+When you assign them, the **Data type** column changes to **List** and the button at the bottom becomes **Next: Review artists**.
+
+![Field mapping in the importer with four columns: email and name mapped to Email and Name, and artists_attended and artists_liked mapped to Artists attended and Artists liked, both with type List. The bottom button reads Next: Review artists.](/images/guias/audiencia/importar-artistas/paso-1-mapeo-columnas-artistas.png)
+
+Press **Next: Review artists**.
+
+## Step 2: Review the names in the file
+
+Nevent reads every name in the artist columns and compares it with your catalogue. The **Review artists** table shows each name with how many **rows** of the file use it and which **artist in Nevent** it corresponds to. Whatever you choose for a name applies to all its rows.
+
+Names are grouped by what Nevent could do with them:
+
+| Group | What it means |
+|---|---|
+| **To review** | Nevent did not find the name in your catalogue (or several artists share that name). You have to decide. |
+| **Recognised** | The name matches an artist in your catalogue. Nothing to do. |
+| **Chosen** | Names you have already assigned an artist to in this step. |
+| **Not imported** | Names you have marked as **Do not import**. They are ignored. |
+
+If the file spells the same name in several ways (for example with and without an accent), Nevent merges them into one row and shows “Also written: …”.
+
+![Review artists step with four names in the To review group, all flagged Not in the catalogue. Each row has the Choose artist dropdown and the Create artist and Do not import buttons. At the bottom, the notice that names without an artist will not be imported if you continue.](/images/guias/audiencia/importar-artistas/paso-2-revisar-artistas-por-revisar.png)
+
+For each name in the **To review** group you have three options:
+
+- **Choose artist**: search your catalogue and assign the right artist. Useful when the name in the file does not exactly match the one in the catalogue.
+- **Create artist**: add the artist to your catalogue without leaving the importer. See step 3.
+- **Do not import**: ignore that name. The contacts are still imported, just without that relationship.
+
+:::note[Note]
+You do not have to resolve every name. If you press **Next: Consent** with names pending, the notice at the bottom reminds you how many will not be imported. The rest of the contact's data is saved anyway.
+:::
+
+## Step 3: Create the missing artists
+
+Press **Create artist** on a name's row. The **Create artist** panel opens with two methods:
+
+- **Import from Spotify** (recommended): the search box is pre-filled with the name from the file. Pick the right result to bring its image, genres and social links.
+- **Create manually**: type the name, choose the music genre and, optionally, upload a photo. Ideal for local artists who are not on Spotify.
+
+![Import from Spotify panel opened from the importer, with the search box pre-filled with Rosalía and the list of ten Spotify search results.](/images/guias/audiencia/importar-artistas/paso-3-crear-artista-spotify.png)
+
+![Create artist manually panel with the Artist name field filled with Rosalía, the Music genre dropdown set to Pop and the option to upload a photo.](/images/guias/audiencia/importar-artistas/paso-3b-crear-artista-manual.png)
+
+Once the artist is created, the name moves to the **Chosen** group with the **New** tag.
+
+![Review artists step with three groups: To review with two pending names, Chosen with Rosalía already assigned, and Not imported with one crossed-out name.](/images/guias/audiencia/importar-artistas/paso-4-revisar-artistas-grupos.png)
+
+When you are done, press **Next: Consent**.
+
+## Step 4: Add artists to all contacts (optional)
+
+On the **Consent and segment** screen, below the segment options, there is a new block: **Add to all contacts**.
+
+It assigns artists and labels that already exist in your catalogue to **every** contact in the file at once. It is useful when the whole file comes from the same concert: you do not need to repeat the artist on every row.
+
+- **Artists**: pick one or more from the catalogue. For each one, set the relationship type: **Attended** or **Likes**.
+- **Labels**: pick the labels you want to add to all the contacts.
+
+![Add to all contacts block in the consent step, with the artist Kavinsky selected and the Attended relationship, and the Labels dropdown empty.](/images/guias/audiencia/importar-artistas/paso-5-anadir-a-todos-los-contactos.png)
+
+Choose the consent as usual and press **Next: Review**.
+
+## Step 5: Confirm the import
+
+The **Review and import** screen includes an **Artists** card with what is about to be saved: how many attendances and how many likes, how many contacts and artists they involve, and how many names will not be imported.
+
+![Review and import screen with the Artists card: 4 attendances from 3 contacts to 2 artists, 2 likes from 2 contacts to 1 artist and the notice that 3 names will not be imported. Below, the summary of the four fields to import.](/images/guias/audiencia/importar-artistas/paso-6-revisar-resumen-artistas.png)
+
+If everything looks right, press **Confirm and import**.
+
+## Step 6: Check the result in the history
+
+Open **History** from the import screen. On the import you just ran you will see an **Artists** line with the relationships that were saved, for example “4 attendances to 2 artists · 2 likes to 1 artist”.
+
+If some names were left out, the warnings block lists them with the reason **Artist not found**, the column and the affected rows. The contacts were saved anyway; the downloadable report explains how to add the pending artists.
+
+![Import history with the contactos-artistas.csv import completed, the line Artists: 4 attendances to 2 artists and 2 likes to 1 artist, the Remove artists button and the warnings block with Artist not found in the artists_attended column.](/images/guias/audiencia/importar-artistas/paso-7-historial-artistas.png)
+
+## Where you see the imported artists
+
+In each fan's profile, on the **Interests** tab, the artists that came from a file appear in the **Imported** group. Each one shows the relationship type and which file and date it came from.
+
+![Interests tab of a fan's profile with the Imported group: Kavinsky and Rosalía, both with the Attended relationship and the provenance Imported, contactos-artistas.csv, 30/11/26.](/images/guias/audiencia/importar-artistas/paso-8-ficha-fan-importados.png)
+
+:::note[Note]
+In segments, the attendance and “likes” criteria for an artist accept a **Source** filter to include or exclude relationships that come from imports (all of them or a specific one). This guide does not include screenshots of that filter yet.
+:::
+
+## How to remove the artists of an import
+
+If the file carried the wrong artists, you do not need to delete the contacts. In the **Import history**, press **Remove artists** on the affected import.
+
+Nevent asks for confirmation and tells you how many relationships will be removed. The contacts, their tickets and the relationships that come from other sources do not change.
+
+![Confirmation dialog Remove the artists of this import? It states that the 6 artist relationships added by contactos-artistas.csv will be removed and that the contacts and their other relationships are kept, with the Cancel and Remove 6 relationships buttons.](/images/guias/audiencia/importar-artistas/paso-9-quitar-artistas-confirmar.png)
+
+After confirming, the import shows “Artists: removed on …” with the date, and the artists disappear from the **Imported** group of each fan.
+
+## Next step
+
+- [Import your contacts](/en/audience/import-your-contacts/), if you need to go over the rest of the wizard.
+- [Import fields](/en/audience/import-fields/), to see every field the file accepts.
+- [Create your first segment](/en/segmentation/segmentation-engine/creating-a-segment/), to group the fans who have seen an artist.

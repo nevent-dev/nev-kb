@@ -1,0 +1,162 @@
+---
+title: Importa artistas con tus contactos
+diataxis: how-to
+modulo: marketing
+nivel: basic
+sinonimos:
+  - "importar artistas"
+  - "artistas en el CSV"
+  - "a qué artistas ha visto un fan"
+description: "Trae en el mismo archivo de contactos los artistas que cada fan ha visto o que le gustan, revísalos contra tu catálogo y deshaz la importación si hace falta."
+sidebar:
+  order: 2
+  badge:
+    text: 'Nuevo'
+    variant: tip
+faqs:
+  - q: "¿Cómo pongo varios artistas en la misma celda?"
+    a: "Sepáralos con comas y encierra la celda entre comillas, por ejemplo \"Rosalía, Bad Bunny\". Nevent lee cada nombre por separado."
+  - q: "¿Qué pasa con los nombres que no reconoce?"
+    a: "Se quedan en el grupo «Por revisar» del paso Revisar artistas. Puedes elegir un artista de tu catálogo, crearlo o marcarlo como «No importar». Si continúas sin decidir, esos nombres no se importan, pero los contactos sí."
+  - q: "¿Puedo deshacer los artistas de una importación?"
+    a: "Sí. En el historial de importaciones, pulsa «Quitar artistas» en esa importación. Se retiran solo las relaciones con artistas que añadió el archivo; los contactos y sus demás relaciones se conservan."
+---
+
+Además de email, nombre o teléfono, tu archivo de contactos puede llevar una o dos columnas con **artistas**: a cuáles ha asistido cada fan y cuáles le gustan. Nevent las cruza con tu catálogo de artistas, te deja revisar los nombres que no reconoce y guarda cada relación en la ficha del fan.
+
+En esta guía verás cómo preparar esas columnas, cómo funciona el paso **Revisar artistas** del asistente de importación y cómo retirar los artistas de una importación si te equivocas. Unos 10 minutos.
+
+## Antes de empezar
+
+Parte de la guía [Importa tus contactos](/audiencia/importar-fans): el archivo, el mapeo de columnas y el consentimiento funcionan igual. Aquí solo cambia lo que tiene que ver con artistas.
+
+En tu CSV o Excel, añade una columna por tipo de relación que quieras importar:
+
+- Una columna con los artistas a los que el contacto **ha asistido**.
+- Una columna con los artistas que **le gustan**.
+
+Si un contacto tiene varios artistas en la misma columna, sepáralos con comas y encierra la celda entre comillas:
+
+```csv
+email,nombre,artistas_asistido,artistas_gusta
+ana@ejemplo.com,Ana,"Rosalía, Bad Bunny",C. Tangana
+luis@ejemplo.com,Luis,Bad Bunny,Rosalía
+```
+
+:::tip[Consejo]
+Escribe los nombres como aparecen en tu catálogo de artistas de Nevent. Cuanto más coincidan, menos nombres tendrás que revisar a mano en el paso 2.
+:::
+
+## Paso 1: Mapea las columnas de artistas
+
+En el menú lateral entra en **Fans**, pulsa **Importar fans** y sube tu archivo como en cualquier importación.
+
+En la pantalla **Asignación de campos**, abre el desplegable **Campo Nevent** de cada columna de artistas. Dentro del grupo **Artistas** tienes dos opciones:
+
+- **Artistas a los que ha asistido**
+- **Artistas que le gustan**
+
+Al asignarlas, la columna **Tipo de dato** pasa a **Lista** y el botón de abajo cambia a **Siguiente: Revisar artistas**.
+
+![Asignación de campos del importador con cuatro columnas: email y nombre mapeadas a Correo electrónico y Nombre, y artistas_asistido y artistas_gusta mapeadas a Artistas a los que ha asistido y Artistas que le gustan, ambas con tipo Lista. El botón inferior dice Siguiente: Revisar artistas.](/images/guias/audiencia/importar-artistas/paso-1-mapeo-columnas-artistas.png)
+
+Pulsa **Siguiente: Revisar artistas**.
+
+## Paso 2: Revisa los nombres del archivo
+
+Nevent lee todos los nombres de las columnas de artistas y los compara con tu catálogo. La tabla **Revisar artistas** muestra cada nombre con cuántas **filas** del archivo lo usan y qué **artista en Nevent** le corresponde. Lo que elijas para un nombre se aplica a todas sus filas.
+
+Los nombres se agrupan según lo que Nevent ha podido hacer con ellos:
+
+| Grupo | Qué significa |
+|---|---|
+| **Por revisar** | Nevent no ha encontrado el nombre en tu catálogo (o hay varios artistas con ese nombre). Tienes que decidir tú. |
+| **Reconocidos** | El nombre coincide con un artista de tu catálogo. No hay que hacer nada. |
+| **Elegidos** | Nombres a los que ya has asignado un artista en este paso. |
+| **Sin importar** | Nombres que has marcado como **No importar**. Se ignoran. |
+
+Si el archivo escribe el mismo nombre de varias formas (por ejemplo, con y sin tilde), Nevent los junta en una sola fila e indica «También escrito: …».
+
+![Paso Revisar artistas con cuatro nombres en el grupo Por revisar, todos con el aviso No está en el catálogo. Cada fila tiene el desplegable Elegir artista y los botones Crear artista y No importar. Abajo, el aviso de que si continúas los nombres sin artista no se importarán.](/images/guias/audiencia/importar-artistas/paso-2-revisar-artistas-por-revisar.png)
+
+Para cada nombre del grupo **Por revisar** tienes tres opciones:
+
+- **Elegir artista**: busca en tu catálogo y asigna el artista correcto. Útil cuando el nombre del archivo no coincide exactamente con el del catálogo.
+- **Crear artista**: da de alta el artista en tu catálogo sin salir del importador. Lo vemos en el paso 3.
+- **No importar**: ignora ese nombre. Los contactos se importan igual, solo sin esa relación.
+
+:::note[Nota]
+No es obligatorio resolver todos los nombres. Si pulsas **Siguiente: Consentimiento** con nombres pendientes, el aviso de abajo te recuerda cuántos no se importarán. El resto de datos del contacto se guarda igual.
+:::
+
+## Paso 3: Crea los artistas que falten
+
+Pulsa **Crear artista** en la fila de un nombre. Se abre el panel **Crear artista** con dos métodos:
+
+- **Importar desde Spotify** (recomendado): el buscador viene relleno con el nombre del archivo. Elige el resultado correcto para traer su imagen, géneros y redes.
+- **Crear manualmente**: escribe el nombre, elige el género musical y, si quieres, sube una foto. Ideal para artistas locales que no están en Spotify.
+
+![Panel Importar desde Spotify abierto desde el importador, con el buscador relleno con Rosalía y la lista de diez resultados de búsqueda de Spotify.](/images/guias/audiencia/importar-artistas/paso-3-crear-artista-spotify.png)
+
+![Panel Crear artista manualmente con el campo Nombre del artista relleno con Rosalía, el desplegable Género musical en Pop y la opción de subir una foto.](/images/guias/audiencia/importar-artistas/paso-3b-crear-artista-manual.png)
+
+Al crear el artista, el nombre pasa al grupo **Elegidos** con la etiqueta **Nuevo**.
+
+![Paso Revisar artistas con tres grupos: Por revisar con dos nombres pendientes, Elegidos con Rosalía ya asignada, y Sin importar con un nombre tachado.](/images/guias/audiencia/importar-artistas/paso-4-revisar-artistas-grupos.png)
+
+Cuando termines, pulsa **Siguiente: Consentimiento**.
+
+## Paso 4: Añade artistas a todos los contactos (opcional)
+
+En la pantalla **Consentimiento y segmento**, debajo de las opciones de segmento, hay un bloque nuevo: **Añadir a todos los contactos**.
+
+Sirve para asignar a **todos** los contactos del archivo, de golpe, artistas y etiquetas que ya existen en tu catálogo. Es útil cuando el archivo entero viene de un mismo concierto: no hace falta repetir el artista en cada fila.
+
+- **Artistas**: elige uno o varios del catálogo. Para cada uno indica el tipo de relación: **Ha asistido** o **Le gusta**.
+- **Etiquetas**: elige las etiquetas que quieres poner a todos los contactos.
+
+![Bloque Añadir a todos los contactos en el paso de consentimiento, con el artista Kavinsky seleccionado y la relación Ha asistido, y el desplegable de Etiquetas vacío.](/images/guias/audiencia/importar-artistas/paso-5-anadir-a-todos-los-contactos.png)
+
+Elige el consentimiento como de costumbre y pulsa **Siguiente: Revisar**.
+
+## Paso 5: Confirma la importación
+
+La pantalla **Revisar e importar** incluye una tarjeta **Artistas** con lo que se va a guardar: cuántas asistencias y cuántos «me gusta», a cuántos contactos y artistas corresponden, y cuántos nombres no se importarán.
+
+![Pantalla Revisar e importar con la tarjeta Artistas: 4 asistencias de 3 contactos a 2 artistas, 2 me gusta de 2 contactos a 1 artista y el aviso de que 3 nombres no se importarán. Debajo, el resumen de los cuatro campos a importar.](/images/guias/audiencia/importar-artistas/paso-6-revisar-resumen-artistas.png)
+
+Si todo cuadra, pulsa **Confirmar e importar**.
+
+## Paso 6: Comprueba el resultado en el historial
+
+Abre **Historial** desde la pantalla de importación. En la importación recién hecha verás una línea **Artistas** con las relaciones que se guardaron, por ejemplo «4 asistencias a 2 artistas · 2 me gusta a 1 artista».
+
+Si quedaron nombres sin importar, el bloque de avisos lo refleja con el motivo **Artista no encontrado**, la columna y las filas afectadas. Los contactos se guardaron igual; el informe descargable indica cómo añadir los artistas pendientes.
+
+![Historial de importaciones con la importación contactos-artistas.csv completada, la línea Artistas: 4 asistencias a 2 artistas y 2 me gusta a 1 artista, el botón Quitar artistas y el bloque de avisos con Artista no encontrado en la columna artistas_asistido.](/images/guias/audiencia/importar-artistas/paso-7-historial-artistas.png)
+
+## Dónde ves los artistas importados
+
+En la ficha de cada fan, en la pestaña **Intereses**, los artistas que llegaron por archivo aparecen en el grupo **Importados**. Cada uno indica el tipo de relación y de qué archivo y fecha viene.
+
+![Pestaña Intereses de la ficha de un fan con el grupo Importados: Kavinsky y Rosalía, ambos con la relación Ha asistido y la procedencia Importado, contactos-artistas.csv, 30/11/26.](/images/guias/audiencia/importar-artistas/paso-8-ficha-fan-importados.png)
+
+:::note[Nota]
+En los segmentos, los criterios de asistencia y de «me gusta» a un artista admiten un filtro de **Origen** para incluir o excluir las relaciones que vienen de importaciones (todas o una concreta). Esta guía no incluye todavía capturas de ese filtro.
+:::
+
+## Cómo quitar los artistas de una importación
+
+Si el archivo traía artistas equivocados, no hace falta borrar los contactos. En el **Historial de importaciones**, pulsa **Quitar artistas** en la importación afectada.
+
+Nevent te pide confirmación e indica cuántas relaciones se van a retirar. Los contactos, sus entradas y las relaciones que vienen de otras fuentes no cambian.
+
+![Diálogo de confirmación ¿Quitar los artistas de esta importación? Indica que se quitarán las 6 relaciones con artistas que añadió contactos-artistas.csv y que los contactos y sus demás relaciones se conservan, con los botones Cancelar y Quitar 6 relaciones.](/images/guias/audiencia/importar-artistas/paso-9-quitar-artistas-confirmar.png)
+
+Tras confirmar, la importación muestra «Artistas: quitados el …» con la fecha, y los artistas desaparecen del grupo **Importados** de cada fan.
+
+## Siguiente paso
+
+- [Importa tus contactos](/audiencia/importar-fans), si necesitas repasar el resto del asistente.
+- [Campos de importación](/audiencia/campos-de-importacion), para ver todos los campos que acepta el archivo.
+- [Crea tu primer segmento](/segmentacion/tu-primer-segmento), para agrupar a los fans que han visto a un artista.
