@@ -215,6 +215,7 @@ const ROUTE_ES_TO_EN_OVERRIDE = {
 	'audiencia/campos-de-importacion': 'audience/import-fields',
 	'audiencia/importar-artistas': 'audience/import-artists',
 	'audiencia/que-datos-envia-cada-ticketera': 'audience/what-each-ticketing-provider-sends',
+	'organizacion/configura-la-region': 'organization/set-your-region',
 	'organizacion/crea-una-marca-con-su-propio-dominio': 'organization/create-a-brand-with-its-own-domain',
 	'organizacion/estructura-de-tu-organizacion': 'organization/your-organization-structure',
 	'organizacion/invita-a-tu-equipo': 'organization/invite-your-team',
