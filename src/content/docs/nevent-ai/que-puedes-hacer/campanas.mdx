@@ -2,7 +2,7 @@
 title: Qué consigues con Nevent IA en campañas
 diataxis: explanation
 modulo: plataforma
-description: Analiza el rendimiento de tus envíos, crea borradores y programa campañas de email, SMS y WhatsApp sin abrir el panel de administración.
+description: Analiza el rendimiento de tus envíos, crea borradores, calcula el coste, programa campañas de email, SMS, WhatsApp y push, y pausa, cancela o duplica las que ya tienes.
 sidebar:
   label: "Campañas"
   order: 3
@@ -18,7 +18,7 @@ Sofía, community manager de un club nocturno, programa entre dos y tres campañ
 
 ## Lo que puedes preguntar
 
-Disponible en modo "Solo consultar" y superiores:
+Consultas que puede hacer cualquier usuario con acceso a tu cuenta de Nevent:
 
 - "¿Qué campañas enviadas este mes tuvieron una tasa de apertura superior al 25%?"
 - "Muéstrame el rendimiento de la última campaña de email — aperturas, clics, desuscripciones y rebotes"
@@ -28,19 +28,25 @@ Disponible en modo "Solo consultar" y superiores:
 - "¿Cuántas personas se desuscribieron en el último email?"
 - "¿Qué hora del día tiene mejor tasa de apertura en mis últimas 10 campañas?"
 - "Dame el análisis completo de la campaña 'Apertura temporada' con detección de anomalías"
+- "Lista los destinatarios de la última campaña"
+- "¿Por qué rebotó la última campaña? ¿Y por qué se dio de baja tanta gente?"
+- "¿Cuántos SMS se entregaron y cuántos fallaron en la campaña 'Aviso de puertas'?"
 
 ## Lo que el asistente puede preparar por ti
 
-<Badge text="Consultar y preparar" variant="tip" /> Disponible en modo STANDARD o superior.
+<Badge text="Rol Admin u Owner" variant="tip" /> Estas acciones cambian datos, así que tu usuario necesita rol de Admin u Owner en Nevent. Con otros roles, el asistente solo puede consultar.
 
 Además de consultar, el asistente puede:
 
-- **Crear un borrador de campaña** — especifica el canal (email, SMS, WhatsApp), el segmento de destino y la plantilla, y el asistente arma el borrador en tu cuenta
-- **Programar un envío** — dale la fecha y hora y el asistente programa la campaña (siempre con confirmación explícita tuya antes de programar)
+- **Crear un borrador de campaña** — especifica el canal (email, SMS, WhatsApp o push), el segmento de destino y la plantilla, y el asistente arma el borrador en tu cuenta
+- **Elegir con qué remitente se envía** — si tienes varios remitentes, puedes pedir que la campaña salga con uno concreto; si no, usa el predeterminado
+- **Calcular cuánto cuesta y a cuánta gente llega** — antes de programar, el asistente te da el coste y la audiencia de la campaña sin enviar nada
+- **Programar un envío** — dale la fecha y hora y el asistente programa la campaña, siempre con confirmación explícita tuya después de ver el coste y la audiencia
+- **Pausar, cancelar, reprogramar, duplicar o detener** — gestiona campañas que ya existen: pausa una campaña programada, cancélala para que no salga, cámbiale la fecha (así también reanudas una pausada), duplícala como borrador nuevo o detén una que se está enviando
 - **Generar análisis e insights** — el asistente detecta patrones anómalos, compara con campañas anteriores y propone mejoras
 
 :::caution[Importante]
-Programar o lanzar campañas requiere que confirmes explícitamente la acción. El asistente siempre te pide confirmación antes de programar un envío. Nunca lo hace de forma automática.
+Programar, cancelar, detener o reprogramar una campaña requiere que confirmes explícitamente la acción. El asistente te enseña antes lo que va a pasar y nunca lo hace de forma automática. Si detienes una campaña que se está enviando, lo que ya ha salido no se puede recuperar.
 :::
 
 ## Así lo usa Sofía una tarde de miércoles
@@ -59,6 +65,10 @@ El asistente analiza la campaña en profundidad: el asunto era más largo de lo 
 
 El asistente crea el borrador en la cuenta de Nevent. Sofía lo revisa en el panel y ajusta el asunto.
 
+> "¿Cuánto costaría y a cuánta gente llegaría?"
+
+El asistente calcula el coste y la audiencia sin enviar nada y se lo enseña a Sofía.
+
 > "Programa ese borrador para el miércoles a las 18:00"
 
 El asistente le pide confirmación, Sofía confirma, y la campaña queda programada.
@@ -74,7 +84,7 @@ Todo el proceso: diez minutos. Antes le llevaba el doble y aun así se saltaba e
 ## Lo que no puede hacer todavía
 
 - No puede editar el contenido HTML o el diseño de una campaña ya creada (eso se hace en el editor visual de Nevent)
-- No puede enviar campañas de forma instantánea sin confirmación explícita
+- No envía, cancela ni detiene nada sin tu confirmación explícita
 - No gestiona campañas de canales externos no integrados con Nevent (Mailchimp, Brevo, etc.)
 - La creación de campañas multicanal en un solo paso (email + SMS + WhatsApp simultáneos) requiere pasos separados
 

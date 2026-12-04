@@ -1,95 +1,83 @@
 ---
 title: Permissions and security in Nevent AI
-description: Understand what the AI can and cannot do in each Nevent AI access mode. OAuth 2.1, session isolation and data privacy explained without jargon.
+description: What Nevent AI can do in your account depending on your Nevent role, which actions ask for confirmation before running, and how your data and your contacts' data are protected.
 sidebar:
   order: 5
 ---
 
-Before connecting Nevent AI to your AI assistant, it helps to understand what level of access the AI has to your data. Nevent gives you control over this with three operation modes.
+Before connecting Nevent AI to your AI assistant, it helps to understand what it can do with your account and which safeguards it has. The idea is simple: **the assistant can do what you can do in Nevent, no more and no less**, and anything that has a real-world effect on your fans (sending, cancelling, publishing, inviting...) goes through your confirmation before it runs.
 
-## The three access modes
+## What you can do depends on your Nevent role
 
-When you connect Nevent AI, the AI's access to your data is controlled by an operation mode. The mode determines what the AI can query and what actions it can execute.
+There is no mode to activate and no setting to change. When you connect Nevent AI, the assistant works with **your Nevent user**, so its permissions are those of your role in the organization:
 
-### Read-only mode
+| Your role in Nevent | What the assistant can do for you |
+|---|---|
+| **Admin or Owner** | Query data and also make changes: create and schedule campaigns, create segments, edit templates, publish events, invite attendees, etc. |
+| **Any other role** | Query only: metrics, lists, reports and comparisons. Any attempt to change something is rejected. |
 
-The AI can view and analyze data, but cannot modify anything.
-
-**What it can do:**
-- Query campaign metrics, opens, clicks, revenue
-- Analyze event data and ticket sales
-- List existing segments, templates and campaigns
-- View the performance of your advertising campaigns
-- Review the status of your short URLs and their clicks
-- Check the status of your sending domain
-
-**What it cannot do:**
-- Create, modify or delete campaigns
-- Create or edit audience segments
-- Schedule or launch sends
-- Modify email templates
-- Create or update short URLs
-
-This is the most conservative mode. Perfect for day-to-day analysis and queries when you want to make sure the AI never changes anything.
+If you ask for something and the assistant says you don't have permission, the cause is your role (or that you signed in with a different Nevent account), not a connector setting. Your organization's Owner can change your role from the admin panel.
 
 :::tip[Tip]
-If you share Nevent AI access with your team or an external provider, Read-only mode is the safest option.
+If you share access with an external provider or an intern, give them a role that is neither Admin nor Owner: they will be able to query data, but the assistant won't be able to change anything on their behalf.
 :::
 
-### Read and prepare mode
+## Anything with a real-world effect always asks for confirmation
 
-The AI can query data and also perform common marketing actions.
+The assistant never runs an action that affects the real world on its own. Before doing it, it shows you **what is going to happen** (how many people it reaches, what it costs, what text will be sent) and waits for you to say yes. Until then, nothing changes.
 
-**What it can do:**
-- Everything it can do in Read-only mode
-- Create campaign drafts
-- Create and update audience segments
-- Create and update email templates
-- Create and update short URLs
-- Schedule campaigns for future sends (requires explicit confirmation)
+This applies to:
 
-**What it cannot do:**
-- Launch campaigns instantly without confirmation
-- Advanced administration operations
+- Sending a push notification to all app users.
+- Resending SMS that failed in a campaign.
+- Sending a WhatsApp template to Meta for review (and deleting a template).
+- Scheduling a campaign (you first see the audience and the estimated cost) and cancelling it, stopping it or changing its date.
+- Publishing or hiding an event, or pausing its sales.
+- Inviting attendees and resending a ticket or changing its holder.
+- Rejecting pending landing registrations (or deciding several at once).
+- Changing an event chatbot's frequently asked questions.
+- Withdrawing a contact's consent.
 
-This is the recommended mode for daily use by the marketing team. It provides the ability to act without access to more sensitive functions.
-
-### Read, prepare and send mode
-
-The AI has full access to all available features.
-
-**What it can do:**
-- Everything it can do in Read and prepare mode
-- Full access to all available tools
+For the sends that cannot be undone (the push notification to the whole app, the SMS resend and sending a template to Meta), the confirmation is tied to the preview you saw: **it is valid for 10 minutes** and only works for that same action. If the audience, the figures or the template change in the meantime, the assistant shows you a new preview instead of sending.
 
 :::caution[Important]
-Read, prepare and send mode gives the AI the ability to execute all available actions. Only use it if you know exactly what you are doing and in environments where you have full control over conversations.
+Read the preview before answering "yes". A push notification to the whole app, for example, reaches **all** users of the app, not a segment. What has already been sent cannot be undone.
 :::
 
-## How authorization works
+## Consent can only be withdrawn, never granted
 
-When you connect Nevent AI to Claude or ChatGPT, the authorization process uses **OAuth 2.1** — the same standard used by "Sign in with Google" or "Continue with Facebook".
+If a contact asks you to stop writing to them, the assistant can **withdraw** their email, push, SMS or WhatsApp consent (with your confirmation). What it can never do is sign someone up or re-enable marketing consent: only the fan can do that.
+
+## How sign-in works
+
+When you connect Nevent AI to Claude or ChatGPT, sign-in uses **OAuth 2.1**, the same standard behind "Sign in with Google".
 
 This means:
 
-1. **Your password never reaches Claude or ChatGPT.** You enter your credentials directly on the Nevent screen, not in the AI assistant.
-2. **Nevent issues a temporary session token.** This token is what the AI uses to query your data. It expires automatically.
-3. **You can revoke access at any time.** From your Nevent account settings you can deactivate active tokens.
+- **You sign in with your Nevent account.** There are no keys or tokens to copy, ask anyone for or share. You do it yourself, on the Nevent screen, in under a minute.
+- **Your password never reaches Claude or ChatGPT.** You enter it directly on the Nevent screen, not in the AI assistant.
+- **The assistant receives temporary access.** It expires automatically and, when it does, the assistant asks you to reconnect.
+- **You can cut off access at any time.** Remove the Nevent connector in the Claude or ChatGPT settings and the assistant no longer has access to your account.
+
+## Hourly action limit
+
+To prevent mistakes and abuse, each user can run up to **60 actions that change data per hour** in each organization. Queries (viewing metrics, listing campaigns, etc.) do not count toward this limit. If you reach it, the assistant tells you and runs nothing until the time passes.
 
 ## Session isolation
 
-Every conversation you open in Claude or ChatGPT with Nevent AI active creates an **independent session**. This has two important implications:
+Every conversation you open in Claude or ChatGPT with Nevent AI active creates an **independent session**. This has two implications:
 
-- If you switch organization (account) in one conversation, that change does not affect other conversations open at the same time.
-- When you close the conversation, the session closes and the token is no longer valid for new queries.
+- If you switch Nevent account in one conversation, that change does not affect other conversations open at the same time.
+- If you leave a conversation inactive for a while, the session closes and the assistant will have to reconnect next time.
 
-If you work with multiple Nevent organizations (for example, you manage several festivals), you can switch between them within the same conversation without signing out. See the [multi-tenant guide for developers](/en/nevent-ai/developers/multi-tenant/) if you need more technical detail.
+If you work with several Nevent accounts (for example, you manage several festivals), you can switch between them within the same conversation. More in [Multiple accounts](/en/nevent-ai/what-you-can-do/multi-account/) and, at a technical level, in the [multi-tenant guide for developers](/en/nevent-ai/developers/multi-tenant/).
 
 ## Data privacy
 
-The data from your Nevent account that the AI queries during a conversation **is not used to train the language models** of Anthropic (Claude) or OpenAI (ChatGPT).
-
-Data flows from Nevent to the AI assistant only within the context of each conversation. Nevent does not store the content of your conversations with the assistant.
+- **Where your data lives.** Your account data stays on Nevent servers, in the European Union (AWS, `eu-west-1` region).
+- **Not used to train models.** The data from your Nevent account that the AI queries during a conversation is not used to train the language models of Anthropic (Claude) or OpenAI (ChatGPT).
+- **Masked personal data.** In the most sensitive contexts, Nevent AI returns personal data partially hidden (for example, `a***@domain.com`): in the list of landing registrations, in invitation results, or in sender addresses when the session is restricted.
+- **What is stored.** Nevent does not store the text of your conversations with the assistant. It does record which actions are run on your account (so they can be audited), with personal data masked.
 
 ## Next step
 

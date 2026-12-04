@@ -15,7 +15,7 @@ Carlos, venue manager, does a quick check every time he's about to send a campai
 
 ## What you can ask
 
-Available in "Read-only" mode and above:
+Queries that any user with access to your Nevent account can make:
 
 - "Is my sending domain validated and configured correctly?"
 - "How many suppressions have we accumulated in the last 30 days and what are the reasons?"
@@ -23,6 +23,10 @@ Available in "Read-only" mode and above:
 - "How many spam suppressions did we have in the last send?"
 - "What is the suppression trend over the last three months? Is it going up or down?"
 - "How many contacts are currently suppressed due to hard bounces in my list?"
+- "Which senders do I have configured and which one is the default?"
+- "Why can't I send the campaign with this sender?"
+- "Which DNS records (DKIM, SPF) does my sending domain have and what should each one say?"
+- "Why did the last campaign bounce and why did so many people unsubscribe?"
 
 ## What the assistant can prepare for you
 
@@ -31,6 +35,7 @@ Available in "Read-only" mode and above:
 The assistant can:
 
 - **Review domain status** — DNS validation, warm-up status, possible alerts
+- **Explain why a sender is blocked** — tells you what blocks it for a specific campaign and which DNS records the domain should have. In restricted access, sender addresses appear partially hidden (for example `a***@domain.com`)
 - **Summarize suppressions** — total accumulated, breakdown by reason (bounce, spam, manual unsubscribe) and 30-day trend
 - **Alert if there are risk indicators** — if the spam suppression rate exceeds 0.1% or hard bounces are above 2%, the assistant flags it
 

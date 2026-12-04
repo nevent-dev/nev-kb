@@ -7,7 +7,7 @@ sidebar:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-**Nevent AI** is a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes 52 tools on top of the Nevent events CRM (campaigns, analytics, segments, paid media, short URLs). Available as a hosted service at `https://mcp.nevent.ai/mcp` and as a local npm package (`mcp-nevent` v1.2.1).
+**Nevent AI** is a [Model Context Protocol](https://modelcontextprotocol.io/) server that exposes 96 tools on top of the Nevent events CRM (analytics, events and tickets, contacts, segments, campaigns, channels, templates, paid media, magic links). Available as a hosted service at `https://mcp.nevent.ai/` and as a local npm package (`mcp-nevent`).
 
 ## Transport modes
 
@@ -15,7 +15,7 @@ Nevent AI supports two transport modes:
 
 | Mode | Transport | When to use |
 |------|-----------|-------------|
-| **Hosted (HTTP)** | Streamable HTTP over `https://mcp.nevent.ai/mcp` | Recommended — no installation, OAuth 2.1, multi-tenant |
+| **Hosted (HTTP)** | Streamable HTTP over `https://mcp.nevent.ai/` | Recommended — no installation, OAuth 2.1, multi-tenant |
 | **Local (stdio)** | stdin/stdout via `npx mcp-nevent` | Local development, CI/CD integrations, access from Claude Code |
 
 ## Architecture
@@ -68,7 +68,8 @@ src/
 
 - **SessionClients** provides atomic JWT rotation — if a tenant switch or 401 refresh fails mid-flight, neither client (data nor paid media) is updated.
 - **TTL caches** (5 min) in `DataClient` for capabilities and segmentation criteria reduce API calls on repeated invocations within a session.
-- **Operation mode guard** (`READ_ONLY` / `STANDARD` / `FULL`) controls which write tools are available, protecting against accidental mutations.
+- **Role-based permissions (hosted).** The hosted service has no operation modes: write tools can only be used by a user with the Admin or Owner role in Nevent, and actions with a real-world effect ask for explicit confirmation.
+- **Operation mode guard (local installation).** In the local installation, `READ_ONLY` / `STANDARD` / `FULL` controls which write tools are available, protecting against accidental mutations.
 
 ## npm package
 
@@ -105,6 +106,6 @@ npx mcp-nevent
 
 ## Tools and errors reference
 
-- [52 available tools (full reference)](/en/nevent-ai/developers/tools/)
+- [96 available tools (full reference)](/en/nevent-ai/developers/tools/)
 - [Error codes and troubleshooting](/en/nevent-ai/developers/troubleshooting/)
 - [Multi-tenant model](/en/nevent-ai/developers/multi-tenant/)

@@ -1,0 +1,85 @@
+---
+title: Push, SMS and WhatsApp from the chat
+description: Work out how many people a push notification would reach, resend SMS that failed, prepare WhatsApp templates for Meta, see what WhatsApp charges you and check your newsletter figures.
+sidebar:
+  order: 3.5
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Channels other than email have their own rules: a push notification reaches the whole app at once, a failed SMS costs money to resend, and a WhatsApp template has to go through Meta's review before it can be used. These are tasks where a mistake is expensive.
+
+With Nevent AI, the assistant acts as a cushion: it shows you how many people it would reach and what is going to happen before sending anything, and only runs once you say yes.
+
+Álvaro handles communication for a venue with its own app. On the day of the event, a change to the door opening time has to reach everyone with the app on their phone, and he sorts it out in five minutes from the chat.
+
+## What you can ask
+
+Queries that any user with access to your Nevent account can make:
+
+- "How many app users would a push notification to the whole app reach? Is anything blocking it right now?"
+- "The SMS from the last campaign didn't reach everyone: how many can be resent?"
+- "List my WhatsApp templates"
+- "Which of my WhatsApp templates are approved by Meta?"
+- "Show me the full 'Door notice' WhatsApp template and what Meta has answered"
+- "How much has WhatsApp charged me in November, day by day?"
+- "How many new subscribers has my newsletter had this week and how much traffic has reached the form?"
+
+The assistant gives you subscriber and traffic figures, but not a list of the subscribers.
+
+## What the assistant can prepare for you
+
+<Badge text="Admin or Owner role" variant="tip" /> These actions change data or send messages, so your user needs the Admin or Owner role in Nevent. With other roles, the assistant can only query.
+
+- **Send a push notification to the whole app** — it goes out now, to **all** users of the app. There are no segments or scheduling, and it cannot be recalled once sent
+- **Resend the SMS that failed** — from a campaign that has already finished
+- **Create and edit WhatsApp template drafts** — the assistant writes the template and saves it as a draft in your account, without sending anything
+- **Send a template to Meta for review** — when the draft is ready, the assistant sends it to Meta. Afterwards you can ask it what Meta has answered
+- **Delete a WhatsApp template draft**
+
+### How confirmation works
+
+These three actions cannot be undone: the push notification to the whole app, the SMS resend and sending a template to Meta. That is why they work in two steps:
+
+- **First, a preview.** The assistant shows you how many people would receive the message, the exact text and whether anything blocks it (for example, the minimum time between two notifications or the hourly and daily limits).
+- **Then, your confirmation.** Only if you say yes does it run the action. Your confirmation is **valid for 10 minutes** and only works for that preview: if the audience, the figures or the text change, the assistant shows you another preview instead of sending.
+
+Push and SMS sends consume credits from your account. The assistant cannot tell you the exact price before sending, because Nevent does not expose it in the preview.
+
+:::caution[Important]
+If a send takes a long time and you don't know whether it went out, don't repeat it blindly. Ask the assistant to check the status first: that way you avoid sending the same thing twice.
+:::
+
+## How Álvaro uses it on the day of the event
+
+The venue opens doors at 21:00 instead of 20:00 and Álvaro needs to tell everyone.
+
+> "How many app users would a push notification to the whole app reach? Can I send it now?"
+
+The assistant tells him how many users there are and that nothing is blocking it.
+
+> "Write a push with the notice: 'Doors open at 21:00 today. See you there!' and show me how it would look"
+
+The assistant shows him the exact text and the number of recipients, without sending.
+
+> "Yes, send it"
+
+Álvaro confirms, and the notification goes out to the whole app.
+
+Later, for those who don't open the app, he repeats the notice by SMS with a campaign. Afterwards:
+
+> "The SMS didn't reach everyone. How many can be resent?"
+
+The assistant counts the failed and stuck ones and shows him what it would resend. Álvaro reviews and confirms.
+
+## Combine it with
+
+- [Campaigns](/en/nevent-ai/what-you-can-do/campaigns/) — create the SMS or WhatsApp campaign and work out its cost before scheduling it
+- [Email templates](/en/nevent-ai/what-you-can-do/templates/) — for email templates
+- [Audience and segments](/en/nevent-ai/what-you-can-do/audience/) — see how many people you can reach on each channel
+
+## What it cannot do yet
+
+- It cannot schedule a push notification for later or send it only to a segment: it always goes out now and to the whole app
+- It cannot tell you the price of a push or an SMS resend before sending it
+- Push notifications are only available if your plan includes the Nevent mobile app

@@ -1,0 +1,91 @@
+---
+title: Qué consigues con Nevent IA en eventos y entradas
+diataxis: explanation
+modulo: plataforma
+description: Consulta cómo va cada evento, publica u oculta, pausa las ventas, crea cupones, invita asistentes, reenvía entradas y aprueba registros desde el chat.
+sidebar:
+  label: "Eventos y entradas"
+  order: 2.5
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Un evento da mucho trabajo pequeño: ver cuántas entradas quedan, publicar la ficha cuando toca, pausar las ventas si algo se complica, mandar invitaciones al equipo de prensa, reenviar la entrada a alguien que la ha perdido. Cada tarea es corta, pero entre todas se comen la mañana.
+
+Con Nevent IA, esas tareas son una frase. Y lo que tiene efecto real (publicar, invitar, reenviar) el asistente te lo enseña antes y espera tu confirmación.
+
+Lucía, productora de un festival de música electrónica, abre el chat cada mañana de la semana del evento. En diez minutos repasa las ventas, atiende dos peticiones del equipo y deja una invitación enviada, sin entrar en el panel.
+
+## Lo que puedes preguntar
+
+Consultas que puede hacer cualquier usuario con acceso a tu cuenta de Nevent:
+
+- "¿Qué eventos tengo activos ahora mismo?"
+- "Dame el detalle de 'Noche Eléctrica': entradas por tipo y cuántas quedan"
+- "¿Cuántas personas han asistido ya a 'Noche Eléctrica'?"
+- "¿Cuánta gente dejó la compra a medias en el festival?"
+- "Enséñame el line-up (la lista de artistas) del evento"
+- "¿Qué valoración han dado los asistentes?"
+- "¿De dónde vienen las ventas de 'Noche Eléctrica'?"
+- "Busca la compra de Marta López en el festival"
+- "Lista los cupones del festival y cuántos se han usado"
+- "¿Qué registros hay pendientes de aprobación?" (los datos de las personas se muestran parcialmente ocultos)
+
+## Lo que el asistente puede preparar por ti
+
+<Badge text="Rol Admin u Owner" variant="tip" /> Estas acciones cambian datos, así que tu usuario necesita rol de Admin u Owner en Nevent. Con otros roles, el asistente solo puede consultar.
+
+- **Publicar un evento** — pasa un evento de borrador a visible. Una vez publicado, no se puede volver a borrador desde el chat
+- **Ocultar o volver a mostrar un evento** — lo retira o lo devuelve a los listados públicos
+- **Pausar y reanudar las ventas** — cierra la venta de entradas sin ocultar el evento, y la reabre cuando quieras
+- **Duplicar un evento** — crea una copia para preparar la siguiente edición. Ojo: la copia nace **publicada y con la venta abierta**, no como borrador
+- **Crear cupones de descuento** — un código concreto o hasta 100 códigos generados, con un porcentaje o un importe fijo en euros enteros
+- **Invitar asistentes con entrada de cortesía** — hasta 25 personas por vez; tú decides si se les avisa por email en ese momento. Si alguien ya tiene entrada, el asistente lo salta y te lo indica
+- **Reenviar una entrada o cambiar su titular** — por ejemplo, si el comprador ha perdido el email
+- **Aprobar o rechazar registros de una landing** — para eventos con aprobación previa. Nevent no avisa por email a la persona: si quieres comunicárselo, hazlo tú
+- **Actualizar las preguntas frecuentes del chatbot del evento** — el texto que usa el asistente del evento para responder a tus asistentes
+
+:::caution[Importante]
+Publicar, ocultar, pausar o duplicar un evento, invitar, reenviar entradas y rechazar registros requieren tu confirmación explícita. El asistente te enseña el nombre del evento y el efecto antes de hacerlo, y no lo hace sin tu "sí".
+:::
+
+## Así lo usa Lucía a una semana del festival
+
+> "Dame el detalle de 'Noche Eléctrica': entradas por tipo, cuántas quedan y cuánta gente dejó la compra a medias"
+
+El asistente devuelve la disponibilidad por tipo de entrada y el número de carritos abandonados.
+
+> "¿De dónde vienen las ventas de las últimas dos semanas?"
+
+El asistente separa las ventas por campaña de email, anuncios y tráfico directo.
+
+> "Crea 30 cupones de descuento para el equipo de patrocinadores"
+
+El asistente prepara los cupones y le resume cuántos ha creado y con qué condiciones antes de darlos por buenos.
+
+> "Invita con entrada de cortesía a prensa@ejemplo.com y a dos personas de la organización, sin avisarles por email todavía"
+
+El asistente le enseña a quién va a invitar y qué entrada se les asignaría. Lucía confirma, y quedan invitadas sin recibir ningún email.
+
+> "Pausa las ventas hasta que confirmemos el aforo"
+
+El asistente le pregunta si está segura, ella confirma, y la venta queda pausada.
+
+## Combínalo con
+
+- [Analítica](/nevent-ai/que-puedes-hacer/analitica) — cruza las ventas del evento con las campañas y el tráfico web
+- [Campañas](/nevent-ai/que-puedes-hacer/campanas) — prepara el envío que anuncia el evento
+- [Audiencia y segmentos](/nevent-ai/que-puedes-hacer/audiencia) — encuentra a un asistente y consulta su ficha
+- [Caso práctico: lanzar un evento](/nevent-ai/casos-practicos/lanzar-un-evento)
+
+## Lo que no puede hacer todavía
+
+- No puede crear un evento desde cero ni editar su contenido (descripción, imágenes, entradas): eso se hace en el panel de Nevent
+- No puede devolver un evento publicado a borrador
+- No puede borrar eventos, entradas ni cupones (eso se hace en el panel)
+- Los cupones de alto riesgo (por ejemplo, un 100 % de descuento) requieren un paso extra de confirmación
+- La exportación de cupones a hoja de cálculo solo está disponible si has conectado Claude o ChatGPT con tu propia cuenta de administrador
+
+<Aside type="tip" title="Esto forma parte de la gestión de eventos de Nevent">
+Los eventos, entradas y cupones que gestionas aquí son los mismos que ves en el panel de [Nevent](https://nevent.ai/es). [Pide información](https://nevent.ai/es/solicitar-informacion) para verlo con tus propios datos.
+</Aside>

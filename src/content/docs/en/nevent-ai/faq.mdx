@@ -7,9 +7,12 @@ sidebar:
 
 ## Do I need administrator permissions in Nevent to use Nevent AI?
 
-Yes. Nevent AI connects to your Nevent Admin account and you need active access to the organization. If you cannot sign in to [admin.nevent.es](https://admin.nevent.es), you won't be able to authorize the connector.
+To connect it, you need to be able to sign in with your account at [admin.nevent.es](https://admin.nevent.es). Once connected, what you can do depends on your role in Nevent:
 
-If you have limited access (for example, read-only access), the connector will work but you'll only be able to query data — you won't be able to create or modify anything, regardless of the configured mode.
+- With the **Admin or Owner** role you can query data and also make changes (create campaigns and segments, publish events, invite attendees, etc.).
+- With any other role you can query data, but not change anything.
+
+There is no mode to activate. If the assistant tells you that you don't have permission, it is because of your role: your organization's Owner can change it from the admin panel.
 
 ## Which versions of Claude and ChatGPT are compatible?
 
@@ -19,11 +22,11 @@ If you have limited access (for example, read-only access), the connector will w
 
 ## Can I undo a scheduled send?
 
-A campaign with **"Scheduled"** status can be canceled — do so from the campaigns list in Nevent Admin before the send time arrives.
+A campaign with **"Scheduled"** status can be canceled or rescheduled. You can ask the assistant ("cancel the 'Summer Gala' campaign", with your confirmation) or do it from the campaigns list in Nevent Admin, before the send time arrives.
 
 A campaign with **"Sending"** or **"Sent"** status cannot be undone. The emails have already left the servers.
 
-That's why, when you ask the AI to schedule a send, Nevent AI requires you to explicitly confirm before executing the action. If you say "schedule the campaign for Monday," the assistant will ask you to confirm before doing it.
+That's why, when you ask the AI to schedule a send, Nevent AI first shows you how many people it reaches and what it costs, and requires you to explicitly confirm before executing the action. If you say "schedule the campaign for Monday," the assistant will ask you to confirm before doing it.
 
 ## What happens if I ask something the assistant doesn't understand?
 
@@ -32,7 +35,7 @@ The assistant will respond with a clarification. If the question is ambiguous, i
 If the assistant responds that it doesn't have access to that information, check:
 1. That the Nevent connector is active in that session
 2. That the data you're looking for exists in your account
-3. That your operation mode allows access to that feature
+3. That your Nevent role allows that feature (to make changes you need the Admin or Owner role)
 
 ## Does it work with a team account? Can multiple team members use Nevent AI?
 
@@ -44,7 +47,7 @@ No token is shared between users. If Ana connects Nevent AI in her Claude, her s
 
 No. Nevent AI only executes actions when you explicitly ask it to. The assistant does not take initiative on its own.
 
-Additionally, write actions (creating campaigns, creating segments, scheduling sends) require an operation mode of Read and prepare or Read, prepare and send. In the default Read-only mode, the assistant can only query data, never modify it.
+Additionally, actions that change data (creating campaigns, creating segments, scheduling sends) can only be done by a user with the Admin or Owner role, and those with a real-world effect on your fans (sending, cancelling, publishing, inviting...) always ask for your confirmation after showing you what is going to happen. With other roles, the assistant can only query data.
 
 ## How do I know which organization the AI is working in?
 
@@ -54,7 +57,7 @@ If you have access to multiple organizations, you can ask the AI to list the ava
 
 ## What happens with my data? Does the AI use it for training?
 
-No. The data from your Nevent account that appears in conversations is not used to train the language models of Anthropic or OpenAI. Data flows within the context of the conversation and does not leave Nevent's infrastructure toward the model training servers.
+No. The data from your Nevent account that appears in conversations is not used to train the language models of Anthropic or OpenAI. Your data is hosted on Nevent servers in the European Union, and what the assistant queries is used only within the context of the conversation.
 
 For more detail, see the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
 
@@ -64,7 +67,7 @@ This error means the session token has expired or your Nevent credentials have c
 
 1. Go to Settings → Connectors in Claude or ChatGPT
 2. Remove the Nevent connector
-3. Add the connector again with the URL `https://mcp.nevent.ai/mcp`
+3. Add the connector again with the URL `https://mcp.nevent.ai/`
 4. Authorize again with your Nevent credentials
 
 If the error persists, verify that your Nevent Admin account is active by accessing [admin.nevent.es](https://admin.nevent.es) directly.

@@ -17,7 +17,7 @@ Claude Code (la herramienta CLI de Anthropic) soporta servidores MCP tanto en mo
 Conecta directamente al servidor hosted de Nevent. Sin instalación local, sin JWT manual.
 
 ```bash
-claude mcp add --transport http nevent https://mcp.nevent.ai/mcp
+claude mcp add --transport http nevent https://mcp.nevent.ai/
 ```
 
 Claude Code añade el servidor a tu configuración de MCP y te pedirá que te autentiques con tu cuenta de Nevent la primera vez que lo uses.
@@ -72,9 +72,11 @@ claude mcp list
 
 Deberías ver `nevent` en la lista de servidores configurados. En la primera conversación donde uses una herramienta de Nevent, Claude Code inicializará la conexión automáticamente.
 
-## Configurar el modo de operación
+## Configurar el modo de operación (solo instalación local)
 
-Por defecto el servidor arranca en modo `READ_ONLY`. Para habilitar escritura:
+Esto solo aplica a la opción B (stdio local). Con la opción A (hosted) no hay modos: lo que puedes hacer depende de tu rol en Nevent (Admin u Owner para hacer cambios).
+
+Por defecto el servidor local arranca en modo `READ_ONLY`. Para habilitar escritura:
 
 ```bash
 # Modo estándar (crear campañas, segmentos, programar envíos)

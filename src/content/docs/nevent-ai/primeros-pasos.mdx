@@ -12,9 +12,9 @@ faqs:
   - q: "¿Necesito saber programar para usar Nevent IA?"
     a: "No. La conexión se hace desde la interfaz de Claude (en la web o en la aplicación de escritorio) o de ChatGPT en unos pocos clics. Una vez conectado, hablas con el asistente en lenguaje normal, como si escribieras un mensaje."
   - q: "¿Mis datos de Nevent quedan expuestos cuando uso el asistente de IA?"
-    a: "No. La conexión usa OAuth 2.1, el mismo sistema que 'Iniciar sesión con Google'. Tu contraseña nunca llega al asistente de IA, solo un token temporal que caduca automáticamente. Además, los datos de tu cuenta no se usan para entrenar los modelos de lenguaje de Anthropic ni de OpenAI."
+    a: "No. La conexión usa OAuth 2.1, el mismo sistema que 'Iniciar sesión con Google'. Tu contraseña nunca llega al asistente de IA, solo un acceso temporal que caduca automáticamente. Además, los datos de tu cuenta no se usan para entrenar los modelos de lenguaje de Anthropic ni de OpenAI."
   - q: "¿El asistente puede modificar o eliminar datos de mi cuenta sin que yo lo pida?"
-    a: "No. Nevent IA solo actúa cuando tú se lo pides de forma explícita. En el modo predeterminado de solo lectura, el asistente únicamente consulta datos y no puede cambiar nada."
+    a: "No. Nevent IA solo actúa cuando tú se lo pides de forma explícita. Solo puede hacer cambios si tu usuario tiene rol de Admin u Owner en Nevent, y cualquier acción con efecto real (enviar, cancelar, publicar...) te la enseña antes y espera tu confirmación."
   - q: "¿Qué planes de Claude o ChatGPT necesito?"
     a: "Para Claude, necesitas el plan Pro o superior en Claude.ai. Para ChatGPT, el plan Plus, Pro o Team. Los planes gratuitos no incluyen conectores MCP."
   - q: "¿Puedo usar Nevent IA con mi equipo?"
@@ -41,7 +41,7 @@ Al completar este tutorial serás capaz de:
 - Conectar Nevent a Claude con la URL del servidor.
 - Comprobar que la conexión funciona correctamente.
 - Hacer preguntas sobre tus campañas, tu audiencia y tus eventos en lenguaje natural.
-- Entender qué puede y qué no puede hacer el asistente en el modo predeterminado.
+- Entender qué puede hacer el asistente según tu rol en Nevent y cuándo te pide confirmación.
 
 ---
 
@@ -91,10 +91,10 @@ Si prefieres usar ChatGPT en lugar de Claude, el proceso es muy parecido. Puedes
    | Campo | Valor |
    |---|---|
    | **Nombre** (Name) | Nevent |
-   | **URL** | `https://mcp.nevent.ai/mcp` |
+   | **URL** | `https://mcp.nevent.ai/` |
 
    :::note
-   Copia la URL tal cual aparece: con `https://` al principio y `/mcp` al final. Un carácter de diferencia impide la conexión.
+   Copia la URL tal cual aparece, con `https://` al principio y la barra `/` final. Una dirección distinta impide la conexión.
    :::
 
 6. **Pulsa "Conectar".**
@@ -172,7 +172,7 @@ El asistente te devuelve la lista de segmentos que tienes en Nevent con el recue
 El asistente calcula el tamaño estimado antes de que guardes nada. Esto te permite explorar tu audiencia sin comprometerte a crear nada hasta que el resultado tenga sentido.
 
 :::note
-En el modo predeterminado de solo lectura, el asistente puede listar, consultar y previsualizar segmentos (incluidos los que todavía no existen). Crear o guardar un segmento nuevo requiere el modo STANDARD. Puedes leer más en la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
+Cualquier usuario puede listar, consultar y previsualizar segmentos (incluidos los que todavía no existen). Crear o guardar un segmento nuevo requiere rol de Admin u Owner en Nevent. Puedes leer más en la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
 :::
 
 ### Consulta 3: los datos de un evento concreto
@@ -203,10 +203,10 @@ El asistente cruza los datos al momento y te responde sin que tengas que saber c
 
 Has conectado Nevent a Claude y has hecho tus primeras consultas reales. Ahora sabes que:
 
-- El conector se configura una sola vez. Cada conversación inicia una sesión nueva con su propio token, que caduca al cerrarla.
+- El conector se configura una sola vez. Cada conversación inicia una sesión propia, que se cierra tras un tiempo sin actividad.
 - Puedes preguntar sobre campañas, segmentos y eventos en lenguaje natural.
-- En el modo predeterminado, el asistente solo consulta datos y no modifica nada en tu cuenta.
-- Si quieres preparar borradores de campañas o crear segmentos, necesitas el modo STANDARD. Consulta la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/) para saber cómo activarlo.
+- Con cualquier rol, el asistente consulta tus datos. Para crear borradores de campañas o segmentos tu usuario necesita rol de Admin u Owner; no hay ningún modo que activar.
+- Las acciones con efecto real (enviar, cancelar, publicar...) te las enseña antes y esperan tu confirmación. Consulta la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
 
 ---
 
@@ -217,7 +217,7 @@ Ahora que tienes el asistente conectado y sabes cómo funciona, puedes profundiz
 - **Frases listas para usar** - un catálogo de preguntas organizadas por área (campañas, analítica, audiencia, publicidad...) que puedes copiar directamente en el chat: [ver el catálogo](/nevent-ai/frases-listas-para-usar/).
 - **Casos prácticos** - flujos completos con varios pasos encadenados, como lanzar un evento o recuperar audiencia dormida: [ver los casos](/nevent-ai/casos-practicos/).
 - **Lo que puedes hacer** - el alcance completo por área, con lo que se puede consultar, lo que el asistente puede preparar y lo que no puede hacer todavía: [ver el alcance](/nevent-ai/que-puedes-hacer/).
-- **Permisos y seguridad** - cómo controlar qué puede y qué no puede hacer el asistente en tu cuenta: [ver permisos](/nevent-ai/permisos-y-seguridad/).
+- **Permisos y seguridad** - qué puede hacer el asistente según tu rol y qué acciones piden confirmación: [ver permisos](/nevent-ai/permisos-y-seguridad/).
 
 <Aside type="tip" title="¿Tienes dudas sobre alguna respuesta del asistente?">
 Si el asistente no encuentra un dato o dice que no tiene acceso, comprueba primero que el conector de Nevent aparece activo en esa conversación. Si el problema persiste, consulta las [preguntas frecuentes](/nevent-ai/preguntas-frecuentes/) o escribe a [support@nevent.ai](mailto:support@nevent.ai).
