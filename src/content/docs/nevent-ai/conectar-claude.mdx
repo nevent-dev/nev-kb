@@ -2,86 +2,91 @@
 title: Cómo conectar tu cuenta de Nevent a Claude
 diataxis: how-to
 modulo: plataforma
-description: "Conecta Nevent con Claude en menos de 3 minutos. Sin instalar nada ni editar archivos: solo unos clicks desde la interfaz."
+description: "Conecta Nevent con Claude en menos de 3 minutos, por tu cuenta. Añade el conector con la URL https://mcp.nevent.ai/ e inicia sesión con tu cuenta de Nevent. Sin tokens ni instalar nada."
 sidebar:
   label: "Conectar con Claude"
   order: 3
 ---
 
-En menos de tres minutos tendrás Nevent conectado a **Claude Desktop**. No necesitas editar archivos de configuración, instalar herramientas ni dar pasos técnicos — todo se hace desde la interfaz de Claude Desktop.
+En menos de tres minutos tendrás Nevent conectado a **Claude** (en la web o en la aplicación de escritorio). Lo haces tú mismo: no necesitas que nadie te pase ninguna clave ni token, ni editar archivos de configuración, ni instalar nada. Solo añades el conector y entras con tu cuenta de Nevent.
 
 A partir de ahí podrás preguntarle cosas como "enséñame las campañas con más conversiones" o "dame los segmentos con más contactos" directamente desde el chat.
 
 ## Qué es esto
 
-Nevent puede conectarse directamente a Claude. Una vez conectado, puedes usar el lenguaje natural para consultar datos, crear segmentos, analizar campañas o gestionar enlaces cortos, todo desde Claude Desktop.
+Nevent puede conectarse directamente a Claude. Una vez conectado, puedes usar el lenguaje natural para consultar datos, crear segmentos, analizar campañas o gestionar enlaces mágicos, todo desde Claude.
 
 Ejemplos de cosas que puedes pedirle a Claude una vez conectado:
 - Lista mis últimas campañas y dime cuál tiene mejor tasa de apertura
-- Cuántos clicks ha tenido mi último enlace corto
+- Cuántos clicks ha tenido mi último enlace mágico
 - Crea un segmento con los usuarios que asistieron a mi último evento
 
 ## Qué necesitas
 
-- **Claude Desktop** instalado en tu ordenador. Descárgalo desde [claude.ai/download](https://claude.ai/download) si aún no lo tienes.
-- **Una cuenta activa de Nevent.** Si no tienes acceso, contacta con soporte.
+- **Claude** en [claude.ai](https://claude.ai) o la aplicación de escritorio. Descárgala desde [claude.ai/download](https://claude.ai/download) si prefieres usarla.
+- **Una cuenta activa de Nevent.** Con cualquier rol puedes consultar datos; para que Claude pueda hacer cambios (crear campañas, publicar eventos...) tu usuario necesita rol de Admin u Owner. Consulta [Permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
 
-## Conectar Nevent a Claude Desktop, paso a paso
+:::note
+Si usas Claude con una cuenta de equipo u organización, es posible que solo el administrador de tu organización de Claude pueda añadir conectores personalizados. En ese caso, pídele que lo haga o que te dé permiso.
+:::
 
-### Paso 1. Abre Claude Desktop
+## Conectar Nevent a Claude, paso a paso
 
-Lanza la aplicación Claude Desktop en tu ordenador.
+### Paso 1. Abre Claude
 
-![Claude Desktop abierto en la pantalla principal](/images/guias/nevent-ai/conectar-claude/paso1.png)
+Entra en [claude.ai](https://claude.ai) o abre la aplicación de escritorio.
+
+![Claude abierto en la pantalla principal](/images/guias/nevent-ai/conectar-claude/paso1.png)
 
 ### Paso 2. Entra en Ajustes
 
-Abre los ajustes de la aplicación:
-- En **Mac**: pulsa `cmd + ,` o ve al menú Claude → Settings.
-- En **Windows**: pulsa `ctrl + ,` o ve al menú File → Settings.
+Abre los ajustes (**Ajustes** o **Settings**):
+- En la **web**: pulsa sobre tu nombre, abajo a la izquierda, y elige Ajustes.
+- En la aplicación de escritorio de **Mac**: pulsa `cmd + ,` o ve al menú Claude → Settings.
+- En la aplicación de **Windows**: pulsa `ctrl + ,` o ve al menú File → Settings.
 
-![Menú de ajustes de Claude Desktop](/images/guias/nevent-ai/conectar-claude/paso2.png)
+![Menú de ajustes de Claude](/images/guias/nevent-ai/conectar-claude/paso2.png)
 
 ### Paso 3. Ve a la sección Conectores
 
-En el panel de ajustes, busca una sección llamada **Connectors**, **Integrations** o **Extensiones** (el nombre exacto depende del idioma y la versión de Claude Desktop).
+En el panel de ajustes, busca una sección llamada **Connectors**, **Integrations** o **Extensiones** (el nombre exacto depende del idioma y la versión de Claude).
 
 :::note
-Si no ves esta sección, tu versión de Claude Desktop puede ser antigua. Actualiza a la última versión desde [claude.ai/download](https://claude.ai/download) y vuelve a intentarlo.
+Si no ves esta sección, tu versión de la aplicación de escritorio puede ser antigua. Actualiza a la última versión desde [claude.ai/download](https://claude.ai/download) y vuelve a intentarlo.
 :::
 
-![Sección Connectors dentro de los ajustes de Claude Desktop](/images/guias/nevent-ai/conectar-claude/paso3.png)
+![Sección Connectors dentro de los ajustes de Claude](/images/guias/nevent-ai/conectar-claude/paso3.png)
 
 ### Paso 4. Pulsa "Añadir conector personalizado"
 
 Busca el botón **Add Custom Connector**, **Añadir conector personalizado** o similar y púlsalo.
 
-![Botón Add Custom Connector en Claude Desktop](/images/guias/nevent-ai/conectar-claude/paso4.png)
+![Botón Add Custom Connector en Claude](/images/guias/nevent-ai/conectar-claude/paso4.png)
 
 ### Paso 5. Rellena el formulario
 
-Aparecerá un formulario con dos campos. Rellénalos exactamente así:
+Aparecerá un formulario con dos campos. Rellénalos así:
 
 | Campo | Valor |
 |---|---|
 | **Nombre** (Name) | Nevent |
-| **URL** | `https://mcp.nevent.ai/mcp` |
+| **URL** | `https://mcp.nevent.ai/` |
 
 :::note
-Copia la URL exactamente como aparece: con `https://` al principio y `/mcp` al final. Un carácter de diferencia impedirá la conexión.
+Copia la URL exactamente como aparece, con `https://` al principio y la barra `/` final. No añadas nada más después: una dirección distinta impedirá la conexión.
 :::
 
 ![Formulario de conector personalizado con el campo Nombre y URL rellenados](/images/guias/nevent-ai/conectar-claude/paso5.png)
 
 ### Paso 6. Pulsa "Conectar"
 
-Pulsa **Connect**, **Conectar** o **Add**. Claude Desktop abrirá automáticamente una ventana en tu navegador para que inicies sesión en Nevent.
+Pulsa **Connect**, **Conectar** o **Add**. Claude abrirá una ventana del navegador para que inicies sesión en Nevent.
 
 ![Botón Connect en el formulario del conector y ventana del navegador abriéndose](/images/guias/nevent-ai/conectar-claude/paso6.png)
 
 ### Paso 7. Inicia sesión en Nevent
 
-En la ventana del navegador que se ha abierto, introduce tus credenciales de Nevent habituales (el mismo usuario y contraseña que usas para entrar al panel de administración).
+En la ventana del navegador que se ha abierto, entra con tu cuenta de Nevent (el mismo usuario y contraseña que usas para entrar al panel de administración) y autoriza el acceso desde Claude.
 
 :::note
 Es el mismo tipo de inicio de sesión seguro que usas cuando entras en una web con tu cuenta de Google. Tu contraseña nunca sale de Nevent.
@@ -89,17 +94,17 @@ Es el mismo tipo de inicio de sesión seguro que usas cuando entras en una web c
 
 ![Pantalla de inicio de sesión de Nevent en el navegador](/images/guias/nevent-ai/conectar-claude/paso7.png)
 
-### Paso 8. Vuelve a Claude Desktop
+### Paso 8. Vuelve a Claude
 
-Cierra la ventana del navegador (o se cerrará sola) y vuelve a Claude Desktop. Deberás ver **Nevent** en tu lista de conectores activos con el estado "Conectado".
+Cierra la ventana del navegador (o se cerrará sola) y vuelve a Claude. Deberás ver **Nevent** en tu lista de conectores activos con el estado "Conectado".
 
-![Lista de conectores en Claude Desktop con Nevent en estado Connected](/images/guias/nevent-ai/conectar-claude/paso8.png)
+![Lista de conectores en Claude con Nevent en estado Connected](/images/guias/nevent-ai/conectar-claude/paso8.png)
 
 ## Comprobar que funciona
 
-Abre una nueva conversación en Claude Desktop. En la barra de escritura, pulsa el icono de herramientas (o el botón `+`) y comprueba que aparece **Nevent** en la lista de herramientas disponibles.
+Abre una nueva conversación en Claude. En la barra de escritura, pulsa el icono de herramientas (o el botón `+`) y comprueba que aparece **Nevent** en la lista de herramientas disponibles.
 
-![Lista de herramientas disponibles en el chat de Claude Desktop con Nevent visible](/images/guias/nevent-ai/conectar-claude/comprobar.png)
+![Lista de herramientas disponibles en el chat de Claude con Nevent visible](/images/guias/nevent-ai/conectar-claude/comprobar.png)
 
 ## Tu primera prueba
 
@@ -107,7 +112,7 @@ Escribe cualquiera de estos mensajes en el chat para comprobar que la conexión 
 
 - Lista mis últimas campañas
 - Dame los segmentos con más contactos
-- Cuántos clicks ha tenido mi último enlace corto
+- Cuántos clicks ha tenido mi último enlace mágico
 
 Claude responderá con datos reales de tu cuenta de Nevent.
 
@@ -122,23 +127,29 @@ Estas son algunas de las cosas que puedes hacer con el conector activo. No neces
 | Analizar el rendimiento de una campaña | Cuántas aperturas y clicks tuvo mi última campaña de email |
 | Crear un segmento de audiencia | Crea un segmento con los asistentes a mi festival del 15 de junio |
 | Explorar tu audiencia | Qué tipo de usuarios convierten más en mis eventos |
-| Generar un enlace corto | Hazme un enlace corto para enviar a mi lista VIP del próximo concierto |
-| Ver estadísticas de un enlace | Cuántos clicks ha tenido el enlace corto que creé la semana pasada |
+| Generar un enlace mágico | Hazme un enlace mágico para enviar a mi lista VIP del próximo concierto |
+| Ver estadísticas de un enlace | Cuántos clicks ha tenido el enlace mágico que creé la semana pasada |
 | Revisar campañas de publicidad | Cómo van mis campañas de Meta este mes |
-| Preparar el próximo envío | Ayúdame a redactar un email para promocionar mi próximo festival de verano |
+| Saber de dónde vienen las ventas | De dónde vienen las ventas de mi festival: campañas, anuncios o tráfico directo |
+| Ver cómo va un evento | Cómo va la venta de entradas del concierto del sábado y cuántas quedan |
+| Preparar el próximo envío | Ayúdame a crear un borrador de email para promocionar mi próximo festival de verano |
+| Hacer un gráfico | Hazme un gráfico con las ventas diarias de la última semana |
+
+Cuando una acción tiene efecto real (enviar, cancelar, publicar, invitar...), Claude te enseñará primero lo que va a pasar y esperará tu confirmación. Más detalles en [Permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
 
 ## Si algo no funciona
 
 | Problema | Solución |
 |---|---|
-| No veo "Conectores" en Ajustes | Actualiza Claude Desktop a la última versión desde [claude.ai/download](https://claude.ai/download). |
-| Error al conectar tras introducir la URL | Comprueba que la URL es exactamente `https://mcp.nevent.ai/mcp`, con la `s` de https y el `/mcp` al final, sin espacios ni caracteres adicionales. |
+| No veo "Conectores" en Ajustes | Si usas la aplicación de escritorio, actualízala a la última versión desde [claude.ai/download](https://claude.ai/download). Si usas una cuenta de equipo, puede que solo el administrador pueda añadir conectores. |
+| Error al conectar tras introducir la URL | Comprueba que la URL es exactamente `https://mcp.nevent.ai/`, con la `s` de https, sin espacios ni caracteres adicionales. Si la tenías guardada con `/mcp` al final, elimínalo. |
 | El login de Nevent falla | Comprueba que tu cuenta de Nevent está activa. Si persiste, contacta con [support@nevent.ai](mailto:support@nevent.ai). |
-| No veo "Nevent" en la lista de herramientas del chat | Cierra Claude Desktop completamente (`cmd+Q` en Mac, o desde la bandeja del sistema en Windows) y vuelve a abrirlo. |
+| No veo "Nevent" en la lista de herramientas del chat | Recarga la página de Claude o, en la aplicación de escritorio, ciérrala completamente (`cmd+Q` en Mac, o desde la bandeja del sistema en Windows) y vuelve a abrirla. |
 | Claude dice que no tiene acceso a Nevent | La conexión puede haber caducado. Ve a Ajustes → Conectores, elimina el conector de Nevent y repite el proceso desde el Paso 4. |
+| Claude dice que no tienes permiso para hacer un cambio | Tu rol en Nevent solo permite consultar. Pide al Owner de tu organización que te dé rol de Admin. |
 
 ## Siguiente paso
 
 - [Casos de uso con ejemplos de preguntas reales](/nevent-ai/casos-practicos/)
-- [Entender los modos de acceso y permisos](/nevent-ai/permisos-y-seguridad/)
+- [Entender los permisos y la seguridad](/nevent-ai/permisos-y-seguridad/)
 - [Conectar ChatGPT en lugar de Claude](/nevent-ai/conectar-chatgpt/)

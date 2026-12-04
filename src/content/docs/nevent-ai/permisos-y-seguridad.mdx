@@ -2,97 +2,85 @@
 title: Permisos y seguridad de Nevent IA
 diataxis: explanation
 modulo: plataforma
-description: Entiende qué puede y no puede hacer la IA en cada modo de acceso de Nevent IA. OAuth 2.1, aislamiento de sesiones y privacidad de datos explicados sin tecnicismos.
+description: Qué puede hacer Nevent IA en tu cuenta según tu rol en Nevent, qué acciones piden confirmación antes de ejecutarse y cómo se protegen tus datos y los de tus contactos.
 sidebar:
   label: "Permisos y seguridad"
   order: 5
 ---
 
-Antes de conectar Nevent IA a tu asistente de IA, es útil entender qué nivel de acceso tiene la IA sobre tus datos. Nevent te da control sobre esto con tres modos de operación.
+Antes de conectar Nevent IA a tu asistente de IA, es útil entender qué puede hacer con tu cuenta y qué salvaguardas tiene. La idea es sencilla: **el asistente puede hacer lo mismo que tú puedes hacer en Nevent, ni más ni menos**, y todo lo que tiene efecto real en tus fans (enviar, cancelar, publicar, invitar...) pasa por una confirmación tuya antes de ejecutarse.
 
-## Los tres modos de acceso
+## Qué puedes hacer depende de tu rol en Nevent
 
-Cuando conectas Nevent IA, el acceso de la IA a tus datos está controlado por un modo de operación. El modo determina qué puede consultar la IA y qué acciones puede ejecutar.
+No hay ningún modo que activar ni ningún ajuste que cambiar. Cuando conectas Nevent IA, el asistente trabaja con **tu usuario de Nevent**, así que sus permisos son los de tu rol en la organización:
 
-### Modo solo lectura (READ_ONLY)
+| Tu rol en Nevent | Qué puede hacer el asistente por ti |
+|---|---|
+| **Admin u Owner** | Consultar datos y también hacer cambios: crear y programar campañas, crear segmentos, editar plantillas, publicar eventos, invitar asistentes, etc. |
+| **Resto de roles** | Solo consultar: métricas, listados, informes y comparativas. Cualquier intento de cambiar algo se rechaza. |
 
-La IA puede ver y analizar datos, pero no puede modificar nada.
-
-**Qué puede hacer:**
-- Consultar métricas de campañas, aperturas, clics, ingresos
-- Analizar datos de eventos y ventas de entradas
-- Listar segmentos, plantillas y campañas existentes
-- Ver el rendimiento de tus campañas de publicidad
-- Revisar el estado de tus short URLs y sus clics
-- Comprobar el estado de tu dominio de envío
-
-**Qué no puede hacer:**
-- Crear, modificar ni eliminar campañas
-- Crear ni editar segmentos de audiencia
-- Programar ni lanzar envíos
-- Modificar plantillas de email
-- Crear ni actualizar short URLs
-
-Este es el modo más conservador. Perfecto para análisis y consultas del día a día cuando quieres asegurarte de que la IA nunca cambia nada.
+Si le pides algo y el asistente te dice que no tienes permiso, la causa es tu rol (o que has iniciado sesión con otra cuenta de Nevent), no un ajuste del conector. El Owner de tu organización puede cambiar tu rol desde el panel de administración.
 
 :::tip[Consejo]
-Si compartes acceso a Nevent IA con tu equipo o con un proveedor externo, el modo READ_ONLY es la opción más segura.
+Si compartes acceso con un proveedor externo o con alguien de prácticas, dale un rol que no sea Admin ni Owner: podrá consultar datos, pero el asistente no podrá cambiar nada en su nombre.
 :::
 
-### Modo estándar (STANDARD)
+## Lo que tiene efecto real siempre pide confirmación
 
-La IA puede consultar datos y también realizar acciones habituales de marketing.
+El asistente no ejecuta por su cuenta ninguna acción que afecte al mundo real. Antes de hacerlo te enseña **qué va a pasar** (a cuántas personas llega, cuánto cuesta, qué texto se enviará) y espera a que le digas que sí. Hasta entonces, no cambia nada.
 
-**Qué puede hacer:**
-- Todo lo que puede hacer en READ_ONLY
-- Crear borradores de campañas
-- Crear y actualizar segmentos de audiencia
-- Crear y actualizar plantillas de email
-- Crear y actualizar short URLs
-- Programar campañas para envío futuro (requiere confirmación explícita)
+Esto se aplica a:
 
-**Qué no puede hacer:**
-- Lanzar campañas al instante sin confirmación
-- Operaciones avanzadas de administración
+- Enviar una notificación push a todos los usuarios de la app.
+- Reenviar SMS que fallaron en una campaña.
+- Enviar una plantilla de WhatsApp a Meta para que la revise (y borrar una plantilla).
+- Programar una campaña (antes ves la audiencia y el coste estimado) y cancelarla, detenerla o cambiarle la fecha.
+- Publicar o ocultar un evento, o pausar sus ventas.
+- Invitar asistentes y reenviar una entrada o cambiar su titular.
+- Rechazar registros pendientes de una landing (o decidir varios a la vez).
+- Cambiar las respuestas frecuentes del chatbot de un evento.
+- Retirar el consentimiento de un contacto.
 
-Este es el modo recomendado para uso diario por parte del equipo de marketing. Da capacidad de acción sin acceso a funciones más sensibles.
-
-### Modo completo (FULL)
-
-La IA tiene acceso completo a todas las funciones disponibles.
-
-**Qué puede hacer:**
-- Todo lo que puede hacer en STANDARD
-- Acceso completo a todas las herramientas disponibles
+En los envíos que no se pueden deshacer (la notificación push a toda la app, el reenvío de SMS y el envío de una plantilla a Meta), la confirmación está ligada a la vista previa que has visto: **vale 10 minutos** y solo sirve para esa misma acción. Si mientras tanto cambia la audiencia, las cifras o la plantilla, el asistente te enseña una vista previa nueva en lugar de enviar.
 
 :::caution[Importante]
-El modo FULL da a la IA capacidad de ejecutar todas las acciones disponibles. Úsalo solo si sabes exactamente lo que estás haciendo y en entornos donde tienes control total sobre las conversaciones.
+Lee la vista previa antes de contestar "sí". Una notificación push a toda la app, por ejemplo, llega a **todos** los usuarios de la aplicación, no a un segmento. Lo que ya se ha enviado no se puede deshacer.
 :::
 
-## Cómo funciona la autorización
+## El consentimiento solo se puede retirar, nunca conceder
 
-Cuando conectas Nevent IA a Claude o ChatGPT, el proceso de autorización usa **OAuth 2.1**, el mismo estándar que usa "Iniciar sesión con Google" o "Continuar con Facebook".
+Si un contacto te pide que dejes de escribirle, el asistente puede **retirar** su consentimiento de email, push, SMS o WhatsApp (con tu confirmación). Lo que nunca puede hacer es dar de alta o volver a activar un consentimiento de marketing: eso solo lo hace el propio fan.
+
+## Cómo funciona el inicio de sesión
+
+Cuando conectas Nevent IA a Claude o ChatGPT, el inicio de sesión usa **OAuth 2.1**, el mismo estándar que usa "Iniciar sesión con Google".
 
 Esto significa:
 
-- **Tu contraseña nunca llega a Claude ni a ChatGPT.** Introduces tus credenciales directamente en la pantalla de Nevent, no en el asistente de IA.
-- **Nevent emite un token de sesión temporal.** Este token es lo que usa la IA para consultar tus datos. Caduca automáticamente.
-- **Puedes revocar el acceso en cualquier momento.** Desde la configuración de tu cuenta de Nevent puedes desactivar los tokens activos.
+- **Entras con tu cuenta de Nevent.** No hay claves ni tokens que copiar, pedir a nadie ni compartir. Lo haces tú, en la pantalla de Nevent, en menos de un minuto.
+- **Tu contraseña nunca llega a Claude ni a ChatGPT.** La introduces directamente en la pantalla de Nevent, no en el asistente de IA.
+- **El asistente recibe un acceso temporal.** Caduca automáticamente y, cuando lo hace, el asistente te pide volver a conectar.
+- **Puedes cortar el acceso cuando quieras.** Elimina el conector de Nevent en los ajustes de Claude o de ChatGPT y el asistente deja de tener acceso a tu cuenta.
+
+## Límite de acciones por hora
+
+Para evitar errores y abusos, cada usuario puede ejecutar hasta **60 acciones que modifican datos por hora** en cada organización. Las consultas (ver métricas, listar campañas, etc.) no cuentan para este límite. Si lo alcanzas, el asistente te lo indica y no ejecuta nada hasta que pase el tiempo.
 
 ## Aislamiento de sesiones
 
-Cada conversación que abres en Claude o ChatGPT con Nevent IA activo crea una **sesión independiente**. Esto tiene dos implicaciones importantes:
+Cada conversación que abres en Claude o ChatGPT con Nevent IA activo crea una **sesión independiente**. Esto tiene dos implicaciones:
 
-- Si cambias de organización (tenant) en una conversación, ese cambio no afecta a otras conversaciones abiertas al mismo tiempo.
-- Cuando cierras la conversación, la sesión se cierra y el token deja de ser válido para nuevas consultas.
+- Si cambias de cuenta de Nevent en una conversación, ese cambio no afecta a otras conversaciones abiertas al mismo tiempo.
+- Si dejas una conversación sin actividad durante un rato, la sesión se cierra y el asistente tendrá que reconectarse la próxima vez.
 
-Si trabajas con múltiples organizaciones de Nevent (por ejemplo, gestionas varios festivales), puedes cambiar entre ellas dentro de una misma conversación sin cerrar sesión. Ver la guía de [multi-tenant para desarrolladores](/nevent-ai/developers/multi-tenant) si necesitas más detalles técnicos.
+Si trabajas con varias cuentas de Nevent (por ejemplo, gestionas varios festivales), puedes cambiar entre ellas dentro de una misma conversación. Más detalles en [Varias cuentas](/nevent-ai/que-puedes-hacer/multi-cuenta/) y, a nivel técnico, en la guía de [multi-tenant para desarrolladores](/nevent-ai/developers/multi-tenant).
 
 ## Privacidad de los datos
 
-Los datos de tu cuenta de Nevent que consulta la IA durante una conversación **no se usan para entrenar los modelos de lenguaje** de Anthropic (Claude) ni de OpenAI (ChatGPT).
-
-Los datos fluyen desde Nevent hacia el asistente de IA solo dentro del contexto de cada conversación. Nevent no almacena el contenido de tus conversaciones con el asistente.
+- **Dónde están tus datos.** Los datos de tu cuenta permanecen en los servidores de Nevent, en la Unión Europea (AWS, región `eu-west-1`).
+- **No se usan para entrenar modelos.** Los datos de tu cuenta de Nevent que consulta la IA durante una conversación no se usan para entrenar los modelos de lenguaje de Anthropic (Claude) ni de OpenAI (ChatGPT).
+- **Datos personales enmascarados.** En los contextos más sensibles, Nevent IA devuelve los datos personales parcialmente ocultos (por ejemplo, `a***@dominio.com`): en el listado de registros de una landing, en los resultados de invitaciones o en las direcciones de remitente cuando la sesión es de solo lectura.
+- **Qué se guarda.** Nevent no almacena el texto de tus conversaciones con el asistente. Sí registra qué acciones se ejecutan en tu cuenta (para poder auditarlas), y lo hace con los datos personales enmascarados.
 
 ## Siguiente paso
 

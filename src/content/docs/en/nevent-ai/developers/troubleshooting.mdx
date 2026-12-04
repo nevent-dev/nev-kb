@@ -21,7 +21,10 @@ All Nevent AI tools return structured errors with a machine-readable `code` fiel
 | `invalid_segment_definition` | `invalid_request` | Segment DSL validation failed | Check criterion_ids against `nevent_segmentation_criteria` |
 | `missing_update_fields` | `invalid_request` | Update call with no fields to modify | Provide at least `name` or `definition` |
 | `tenant_required` | `invalid_request` | Tool requires an active tenant | Call `nevent_switch_tenant` first |
-| `operation_mode_blocked` | `invalid_request` | Write tool called in READ_ONLY mode | Set `NEVENT_OPERATION_MODE=STANDARD` or `FULL` |
+| `operation_mode_blocked` | `invalid_request` | Write tool called in READ_ONLY mode (local installation only) | Set `NEVENT_OPERATION_MODE=STANDARD` or `FULL`. Does not apply to the hosted service |
+| `forbidden` (403) | `permission_error` | The user does not have the Admin or Owner role in the organization, or signed in with a different account | Ask the Owner to change the role in the Nevent panel. There is no mode to activate in the hosted service |
+| `confirmation_required` | `invalid_request` | The action has a real-world effect and was called without `confirmed: true` (or, for push, SMS resend and template to Meta, without the `confirmation_token`) | Show the user the returned preview and repeat with `confirmed: true` only if they agree. The token is valid for 10 minutes |
+| `write_rate_limit_exceeded` | `rate_limit_error` | More than 60 write calls per hour by this user in the organization | Wait; nothing was executed |
 | `feature_gate_not_enrolled` | `not_found` | Tenant not enrolled in the provider insights pilot | Contact admin to activate `MODULE_ATTRIBUTION` |
 
 ## Error response format

@@ -1,6 +1,6 @@
 ---
 title: What you can do with Nevent AI
-description: Full overview of all Nevent AI capabilities by area. Analytics, campaigns, audiences, advertising, templates, tracking and more.
+description: Full overview of all Nevent AI capabilities by area. Analytics, events, campaigns, channels, audiences, advertising, templates, magic links and more.
 sidebar:
   order: 1
   label: Overview
@@ -10,6 +10,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 When you connect Nevent AI to Claude or ChatGPT, you have access to virtually all the information and actions in your Nevent account — all from the chat window.
 
+When you connect Nevent AI, what you can do depends on your Nevent role: with the Admin or Owner role you can query and make changes; with other roles, query only.
+
 This section explains what you can do in each area. These are not example phrases — those are in [Ready-to-use prompts](/en/nevent-ai/ready-to-use-prompts/) — but the real scope of each capability: what queries you can make, what actions the assistant can prepare, and where the current limits are.
 
 ---
@@ -18,17 +20,27 @@ This section explains what you can do in each area. These are not example phrase
 
 <CardGrid>
   <Card title="Event analytics" icon="bars">
-    Ask about sales, attendance, revenue and any metrics for your events. Filter by date, ticket type or segment. The assistant crosses data instantly.
+    Ask about sales, where they come from, attendance, web traffic and any metrics for your events, and ask for charts and reports. The assistant crosses data instantly.
 
     [View analytics →](/en/nevent-ai/what-you-can-do/analytics/)
   </Card>
+  <Card title="Events and tickets" icon="calendar">
+    See how each event is doing and where its sales come from. Publish, hide, create coupons, invite attendees and resend tickets.
+
+    [View events →](/en/nevent-ai/what-you-can-do/events-and-tickets/)
+  </Card>
   <Card title="Campaigns" icon="rocket">
-    Check the performance of your email, SMS and WhatsApp sends. Create drafts and schedule campaigns without opening the admin panel.
+    Check the performance of your email, SMS, WhatsApp and push sends. Create drafts, work out the cost, schedule, pause or cancel without opening the admin panel.
 
     [View campaigns →](/en/nevent-ai/what-you-can-do/campaigns/)
   </Card>
+  <Card title="Push, SMS and WhatsApp" icon="comment">
+    Work out how many people a push would reach, resend failed SMS, prepare WhatsApp templates for Meta and see what WhatsApp charges you.
+
+    [View channels →](/en/nevent-ai/what-you-can-do/channels/)
+  </Card>
   <Card title="Audience and segments" icon="list-format">
-    Create contact segments with any behavioral, purchase or interaction criteria. Preview the size before saving.
+    Look up contacts and fans, create segments with behavioral or purchase criteria, label and withdraw consents. Preview the size before saving.
 
     [View audiences →](/en/nevent-ai/what-you-can-do/audience/)
   </Card>
@@ -42,7 +54,7 @@ This section explains what you can do in each area. These are not example phrase
 
     [View advertising →](/en/nevent-ai/what-you-can-do/paid-media/)
   </Card>
-  <Card title="Link tracking" icon="open-book">
+  <Card title="Magic links" icon="open-book">
     Generate tracking links per user or per channel. Measure clicks, devices, countries and CTR for each campaign.
 
     [View tracking →](/en/nevent-ai/what-you-can-do/link-tracking/)
@@ -65,8 +77,8 @@ This section explains what you can do in each area. These are not example phrase
 
 Each page in this section follows the same structure:
 
-1. **What you can ask** — read-only queries available at all times.
-2. **What the assistant can prepare for you** — actions available in "Read and prepare" or "Read, prepare and send" mode.
+1. **What you can ask** — queries that any user of your account can make, with any role.
+2. **What the assistant can prepare for you** — actions that change data. A user with the Admin or Owner role in Nevent can do them, and those with a real-world effect ask for your confirmation before running.
 3. **A real example** — a concrete workflow with chained prompts.
 4. **What it cannot do yet** — current limits so you're not caught off guard.
 
@@ -74,4 +86,4 @@ If you haven't connected Nevent AI yet, start here:
 
 - [Connect with Claude](/en/nevent-ai/connect-claude/)
 - [Connect with ChatGPT](/en/nevent-ai/connect-chatgpt/)
-- [Understand access modes](/en/nevent-ai/permissions-and-security/)
+- [Understand permissions and security](/en/nevent-ai/permissions-and-security/)

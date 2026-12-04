@@ -1,11 +1,13 @@
 ---
-title: Generate and measure tracking links for your campaigns
-description: Create tracking links per user or per channel, measure clicks, devices and countries. Know exactly which influencer or campaign drives the most ticket sales.
+title: Generate and measure magic links for your campaigns
+description: Create magic links (tracking links) per user or per channel, measure clicks, devices and countries. Know exactly which influencer or campaign drives the most ticket sales.
 sidebar:
   order: 7
 ---
 
 import { Aside, Badge } from '@astrojs/starlight/components';
+
+Magic links (also called tracking links or short links) are addresses that Nevent generates to measure who clicks and from where.
 
 When you launch a campaign with twenty influencers and sales go up, do you know which of the twenty is driving the most traffic? If they all share the same link, you'll never know.
 
@@ -15,9 +17,9 @@ David, commercial director of a B2B trade fair, launches each edition with an am
 
 ## What you can ask
 
-Available in "Read-only" mode and above:
+Queries that any user with access to your Nevent account can make:
 
-- "List all my active short URLs with their click count"
+- "List all my active magic links with their click count"
 - "How many clicks has the ticket sales page link had this week?"
 - "Show me the detail of the 'festival-2026-main' link: clicks by day, device and country"
 - "Who are the 10 users with the most clicks on the 'B2B Fair Ambassadors' campaign links?"
@@ -28,12 +30,12 @@ Available in "Read-only" mode and above:
 
 ## What the assistant can prepare for you
 
-<Badge text="Read and prepare" variant="tip" /> Available in Read and prepare mode or higher.
+<Badge text="Admin or Owner role" variant="tip" /> These actions change data, so your user needs the Admin or Owner role in Nevent. With other roles, the assistant can only query.
 
 The assistant can:
 
-- **Create a short URL** — with a custom code, expiration date, tags or metadata
-- **Update a short URL** — change the destination, the title, activate or deactivate the link
+- **Create a magic link** — with a custom code, expiration date, tags or metadata
+- **Update a magic link** — change the destination, the title, activate or deactivate the link
 - **Generate links per user in bulk** — create a unique link for each collaborator in a single instruction; each link has individual attribution
 - **Deactivate a link** — useful when a campaign ends and you want to avoid residual clicks
 

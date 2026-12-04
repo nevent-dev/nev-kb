@@ -1,6 +1,6 @@
 ---
 title: Ask anything about your event data
-description: Query sales, attendance, revenue and campaign metrics in real time. Filter by date, ticket type or segment with a single question.
+description: Query sales, where they come from, attendance, web traffic, ratings and campaign metrics in real time, and ask for charts and reports built from your data.
 sidebar:
   order: 2
 ---
@@ -15,7 +15,7 @@ Carlos, manager of a concert venue in Madrid, opens the chat on Monday morning b
 
 ## What you can ask
 
-These queries are available in any access mode:
+Any user with access to your Nevent account can make these queries, with any role:
 
 - "Show me registrations for Friday's concert broken down by ticket type"
 - "What was the total revenue from my events in April?"
@@ -27,21 +27,53 @@ These queries are available in any access mode:
 - "Give me the revenue breakdown by sales channel for the 'Electric Night' event"
 - "What data tables do I have available in my account?" ← useful question if you don't know where to start
 
+**Where sales come from**
+
+- "Where do the Festival X sales come from: email campaigns, ads or direct traffic?"
+- "Give me the daily sales evolution of 'Electric Night' and which campaigns drove it"
+- "Which email campaign generated the most tickets sold this month?"
+
+**How an event is doing**
+
+- "Give me the detail of 'Electric Night': tickets by type, availability and attendance"
+- "How many people left the purchase halfway at Festival X?"
+- "How much traffic has the event page had and where does it come from?"
+- "What rating did attendees give the last edition?"
+- "Show me the event's line-up (the list of artists)"
+
+**Campaigns, newsletters and WhatsApp**
+
+- "Make me a report on the 'Summer Gala' campaign with opens, clicks, deliveries and conversions"
+- "How many new subscribers has my newsletter had this week?"
+- "How much has WhatsApp charged me this month, day by day?"
+
 :::tip[Tip]
 If you're not sure what data you have, start by asking what information is available in your account. The assistant explains what tables and metrics you can query.
 :::
 
 ## What the assistant can prepare for you
 
-<Badge text="Read-only" variant="note" /> Available in all modes.
+<Badge text="Query only" variant="note" /> Available with any role.
 
-With any access level, the assistant can:
+With any role, the assistant can:
 
 - Cross data from multiple tables in a single response (sales + attendance + channel)
 - Apply complex filters that would require several steps in the dashboard
 - Detect trends and anomalies in your event performance
 - Generate comparisons between periods, events or ticket types
 - Calculate derived metrics like average ticket value, conversion rate or % occupancy
+- Attribute an event's sales to the campaigns and channels that generated them
+
+## Charts, dashboards and reports
+
+Nevent hands the data to Claude or ChatGPT, and it is the assistant itself that **draws the charts, dashboards and reports** from it. In Claude they usually appear as "artifacts", a panel next to the chat that you can view, adjust and copy. Some ideas:
+
+- "Make me a chart with daily sales for the last week"
+- "Draw a bar chart with tickets sold by ticket type"
+- "Build me a dashboard with sales, attendance and opens for the last month"
+- "Make a report on the 'Summer Gala' campaign with charts that I can show in the meeting"
+
+You can keep asking for changes ("make it a line chart", "add the comparison with last year") until it looks the way you want. The charts belong to the assistant, not to a report saved in Nevent: if you want to keep one, copy or download it from Claude or ChatGPT.
 
 You don't need to know exactly how your data is organized. The assistant discovers the structure of your account before responding, so you can ask in plain language and it handles the translation internally.
 
@@ -77,7 +109,7 @@ With four questions, Carlos has the weekly summary ready for the meeting. What u
 
 - It cannot modify sales or ticket data (that is managed from the Nevent panel)
 - It does not have access to physical box office data if that is not integrated with Nevent
-- It cannot generate visual charts directly (it returns structured tables and text)
+- Nevent does not draw the charts: it delivers the data and Claude or ChatGPT turns it into charts, dashboards and reports. Just ask for it ("make me a chart of daily sales")
 - Complex queries with many chained filters may take a few extra seconds
 
 <Aside type="tip" title="This is part of Nevent Analytics">

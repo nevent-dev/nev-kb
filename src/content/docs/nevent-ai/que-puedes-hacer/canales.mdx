@@ -1,0 +1,88 @@
+---
+title: Qué consigues con Nevent IA en push, SMS y WhatsApp
+diataxis: explanation
+modulo: plataforma
+description: Calcula cuánta gente recibiría una notificación push, reenvía SMS que fallaron, prepara plantillas de WhatsApp para Meta, consulta lo que te cobra WhatsApp y las cifras de tu newsletter.
+sidebar:
+  label: "Push, SMS y WhatsApp"
+  order: 3.5
+---
+
+import { Aside, Badge } from '@astrojs/starlight/components';
+
+Los canales distintos al email tienen sus propias reglas: la notificación push llega a toda la app de golpe, un SMS que falla cuesta dinero reenviarlo, y una plantilla de WhatsApp tiene que pasar por la revisión de Meta antes de poder usarse. Son tareas en las que equivocarse sale caro.
+
+Con Nevent IA, el asistente hace de colchón: te enseña a cuánta gente llegaría y qué va a pasar antes de enviar nada, y solo ejecuta cuando le dices que sí.
+
+Álvaro lleva la comunicación de una sala con aplicación propia. El día del evento, un cambio de hora de apertura de puertas tiene que llegar a todo el mundo con la app en el móvil, y lo resuelve en cinco minutos desde el chat.
+
+## Lo que puedes preguntar
+
+Consultas que puede hacer cualquier usuario con acceso a tu cuenta de Nevent:
+
+- "¿A cuántos usuarios de la app llegaría una notificación push a toda la app? ¿Hay algo que lo bloquee ahora mismo?"
+- "Los SMS de la última campaña no llegaron a todos: ¿cuántos se pueden reenviar?"
+- "Lista mis plantillas de WhatsApp"
+- "¿Cuáles de mis plantillas de WhatsApp están aprobadas por Meta?"
+- "Enséñame la plantilla de WhatsApp 'Aviso de puertas' completa y qué ha respondido Meta"
+- "¿Cuánto me ha cobrado WhatsApp en noviembre, día a día?"
+- "¿Cuántos suscriptores nuevos ha tenido mi newsletter esta semana y cuánto tráfico ha llegado al formulario?"
+
+El asistente te da cifras de suscriptores y de tráfico, pero no una lista de los suscriptores.
+
+## Lo que el asistente puede preparar por ti
+
+<Badge text="Rol Admin u Owner" variant="tip" /> Estas acciones cambian datos o envían mensajes, así que tu usuario necesita rol de Admin u Owner en Nevent. Con otros roles, el asistente solo puede consultar.
+
+- **Enviar una notificación push a toda la app** — llega ahora, a **todos** los usuarios de la aplicación. No hay segmentos ni programación, y no se puede retirar una vez enviada
+- **Reenviar los SMS que fallaron** — de una campaña ya terminada
+- **Crear y editar borradores de plantillas de WhatsApp** — el asistente redacta la plantilla y la guarda como borrador en tu cuenta, sin enviar nada
+- **Enviar una plantilla a Meta para su revisión** — cuando el borrador está listo, el asistente lo manda a Meta. Después puedes preguntarle qué ha respondido
+- **Borrar un borrador de plantilla de WhatsApp**
+
+### Cómo funciona la confirmación
+
+Estas tres acciones no se pueden deshacer: la notificación push a toda la app, el reenvío de SMS y el envío de una plantilla a Meta. Por eso funcionan en dos pasos:
+
+- **Primero, una vista previa.** El asistente te enseña cuántas personas recibirían el mensaje, el texto exacto y si hay algo que lo bloquee (por ejemplo, el tiempo mínimo entre dos notificaciones o los límites por hora y por día).
+- **Después, tu confirmación.** Solo si le dices que sí, ejecuta la acción. Tu confirmación **vale 10 minutos** y solo sirve para esa vista previa: si cambia la audiencia, las cifras o el texto, el asistente te enseña otra vista previa en lugar de enviar.
+
+Los envíos de push y de SMS consumen créditos de tu cuenta. El asistente no puede decirte el precio exacto antes de enviar, porque Nevent no lo expone en la vista previa.
+
+:::caution[Importante]
+Si un envío tarda mucho y no sabes si ha salido, no lo repitas a ciegas. Pídele al asistente que compruebe primero el estado: así evitas mandar dos veces lo mismo.
+:::
+
+## Así lo usa Álvaro el día del evento
+
+La sala abre puertas a las 21:00 en lugar de a las 20:00 y Álvaro necesita avisar a todos.
+
+> "¿A cuántos usuarios de la app llegaría una notificación push a toda la app? ¿Puedo enviarla ahora?"
+
+El asistente le dice cuántos usuarios hay y que no hay nada que lo bloquee.
+
+> "Redacta un push con el aviso: 'Hoy abrimos puertas a las 21:00. ¡Te esperamos!' y enséñame cómo quedaría"
+
+El asistente le muestra el texto exacto y el número de destinatarios, sin enviar.
+
+> "Sí, envíalo"
+
+Álvaro confirma, y la notificación sale a toda la app.
+
+Más tarde, para los que no abren la app, repite el aviso por SMS con una campaña. Al terminar:
+
+> "Los SMS no llegaron a todos. ¿Cuántos se pueden reenviar?"
+
+El asistente cuenta los fallidos y los atascados y le enseña lo que reenviaría. Álvaro revisa y confirma.
+
+## Combínalo con
+
+- [Campañas](/nevent-ai/que-puedes-hacer/campanas) — crea la campaña de SMS o WhatsApp y calcula su coste antes de programarla
+- [Plantillas](/nevent-ai/que-puedes-hacer/plantillas) — para las plantillas de email
+- [Audiencia y segmentos](/nevent-ai/que-puedes-hacer/audiencia) — mira cuánta gente puedes alcanzar por cada canal
+
+## Lo que no puede hacer todavía
+
+- No puede programar una notificación push para más tarde ni enviarla solo a un segmento: siempre sale ahora y a toda la app
+- No puede decirte el precio de un push o de un reenvío de SMS antes de enviarlo
+- La notificación push solo está disponible si tu plan incluye la aplicación móvil de Nevent

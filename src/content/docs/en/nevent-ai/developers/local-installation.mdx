@@ -105,12 +105,14 @@ MCP_JWT_SECRET=long-secret MONGODB_URI=mongodb://... MCP_TRANSPORT=http node dis
 
 ## Operation modes in detail
 
-The operation mode controls which write tools are available:
+Operation modes only exist in the local installation. In the hosted service (`https://mcp.nevent.ai/`) there are no modes: what a user can do depends on their Nevent role (Admin or Owner to make changes).
+
+In the local installation, the operation mode controls which write tools are available:
 
 | Mode | Available tools |
 |------|-----------------|
 | `READ_ONLY` (default) | All read tools. No write tools. |
-| `STANDARD` | Read + create/update campaigns, segments, templates and short URLs. Schedule sends. |
+| `STANDARD` | Read + create/update campaigns, segments, templates and magic links. Schedule sends. |
 | `FULL` | Full access to all available tools. |
 
 If a write tool is invoked in `READ_ONLY` mode, the server returns the `operation_mode_blocked` error. See the [error table](/en/nevent-ai/developers/troubleshooting/#error-codes).

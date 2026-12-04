@@ -2,7 +2,7 @@
 title: Qué consigues con Nevent IA en analítica
 diataxis: explanation
 modulo: plataforma
-description: Consulta ventas, asistencia, ingresos y métricas de campañas en tiempo real. Filtra por fecha, tipo de entrada o segmento con una sola pregunta.
+description: Consulta ventas, de dónde vienen, asistencia, tráfico web, valoraciones y métricas de campañas en tiempo real, y pídele gráficos e informes con tus datos.
 sidebar:
   label: "Analítica de eventos"
   order: 2
@@ -18,7 +18,7 @@ Carlos, manager de una sala de conciertos en Madrid, abre el chat el lunes por l
 
 ## Lo que puedes preguntar
 
-Estas consultas están disponibles en cualquier modo de acceso:
+Estas consultas las puede hacer cualquier usuario con acceso a tu cuenta de Nevent, con cualquier rol:
 
 - "Muéstrame las inscripciones del concierto del viernes desglosadas por tipo de entrada"
 - "¿Cuál fue el ingreso total de mis eventos en abril?"
@@ -30,21 +30,53 @@ Estas consultas están disponibles en cualquier modo de acceso:
 - "Dame el desglose de ingresos por canal de venta del evento 'Noche Eléctrica'"
 - "¿Qué tablas de datos tengo disponibles en mi cuenta?" ← pregunta útil si no sabes por dónde empezar
 
+**De dónde vienen las ventas**
+
+- "¿De dónde vienen las ventas del Festival X: campañas de email, anuncios o tráfico directo?"
+- "Dame la evolución diaria de ventas de 'Noche Eléctrica' y qué campañas las impulsaron"
+- "¿Qué campaña de email generó más entradas vendidas este mes?"
+
+**Cómo va un evento**
+
+- "Dame el detalle de 'Noche Eléctrica': entradas por tipo, disponibilidad y asistencia"
+- "¿Cuánta gente dejó la compra a medias en el Festival X?"
+- "¿Cuánto tráfico ha tenido la página del evento y de dónde llega?"
+- "¿Qué valoración han dado los asistentes a la última edición?"
+- "Enséñame el line-up (la lista de artistas) del evento"
+
+**Campañas, newsletters y WhatsApp**
+
+- "Hazme un informe de la campaña 'Summer Gala' con aperturas, clics, entregas y conversiones"
+- "¿Cuántos suscriptores nuevos ha tenido mi newsletter esta semana?"
+- "¿Cuánto me ha cobrado WhatsApp este mes, día a día?"
+
 :::tip[Consejo]
 Si no estás seguro de qué datos tienes, empieza preguntando qué información hay disponible en tu cuenta. El asistente te explica qué tablas y métricas puedes consultar.
 :::
 
 ## Lo que el asistente puede preparar por ti
 
-<Badge text="Solo consultar" variant="note" /> Disponible en todos los modos.
+<Badge text="Solo consultar" variant="note" /> Disponible con cualquier rol.
 
-Con cualquier nivel de acceso, el asistente puede:
+Con cualquier rol, el asistente puede:
 
 - Cruzar datos de varias tablas en una sola respuesta (ventas + asistencia + canal)
 - Aplicar filtros complejos que en el panel requerirían varios pasos
 - Detectar tendencias y anomalías en el rendimiento de tus eventos
 - Generar comparativas entre períodos, eventos o tipos de entrada
 - Calcular métricas derivadas como el ticket medio, la tasa de conversión o el % de ocupación
+- Atribuir las ventas de un evento a las campañas y los canales que las generaron
+
+## Gráficos, paneles e informes
+
+Nevent le entrega los datos a Claude o ChatGPT, y es el propio asistente el que **dibuja los gráficos, paneles e informes** a partir de ellos. En Claude suelen aparecer como "artifacts", un panel al lado del chat que puedes ver, ajustar y copiar. Algunas ideas:
+
+- "Hazme un gráfico con las ventas diarias de la última semana"
+- "Dibuja un gráfico de barras con las entradas vendidas por tipo de entrada"
+- "Prepárame un panel con ventas, asistencia y aperturas del último mes"
+- "Haz un informe de la campaña 'Summer Gala' con gráficos, que pueda enseñar en la reunión"
+
+Puedes seguir pidiéndole cambios ("pásalo a líneas", "añade la comparación con el año pasado") hasta que quede como lo quieres. Los gráficos son del asistente, no un informe guardado en Nevent: si quieres conservarlo, cópialo o descárgalo desde Claude o ChatGPT.
 
 No necesitas saber exactamente cómo están organizados tus datos. El asistente descubre la estructura de tu cuenta antes de responder, así que puedes preguntar en lenguaje natural y él hace la traducción internamente.
 
@@ -80,7 +112,7 @@ Con cuatro preguntas, Carlos tiene el resumen de la semana listo para la reunió
 
 - No puede modificar datos de ventas ni entradas (eso se gestiona desde el panel de Nevent)
 - No tiene acceso a datos de taquilla física si no están integrados con Nevent
-- No puede generar gráficas visuales directamente (devuelve tablas y textos estructurados)
+- Nevent no dibuja los gráficos: entrega los datos y es Claude o ChatGPT quien los convierte en gráficos, paneles e informes. Pídeselo tal cual ("hazme un gráfico de ventas diarias")
 - Las consultas complejas con muchos filtros encadenados pueden tardar unos segundos más
 
 <Aside type="tip" title="Esto forma parte de Nevent Analytics">

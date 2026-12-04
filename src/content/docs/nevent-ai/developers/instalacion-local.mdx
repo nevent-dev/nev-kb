@@ -108,12 +108,14 @@ MCP_JWT_SECRET=secreto-largo MONGODB_URI=mongodb://... MCP_TRANSPORT=http node d
 
 ## Modos de operación en detalle
 
-El modo de operación controla qué herramientas de escritura están disponibles:
+Los modos de operación solo existen en la instalación local. En el servicio hosted (`https://mcp.nevent.ai/`) no hay modos: lo que puede hacer un usuario depende de su rol en Nevent (Admin u Owner para hacer cambios).
+
+En la instalación local, el modo de operación controla qué herramientas de escritura están disponibles:
 
 | Modo | Herramientas disponibles |
 |------|-------------------------|
 | `READ_ONLY` (por defecto) | Todas las herramientas de consulta. Ninguna herramienta de escritura. |
-| `STANDARD` | Consulta + crear/actualizar campañas, segmentos, plantillas y short URLs. Programar envíos. |
+| `STANDARD` | Consulta + crear/actualizar campañas, segmentos, plantillas y enlaces mágicos. Programar envíos. |
 | `FULL` | Acceso completo a todas las herramientas disponibles. |
 
 Si una herramienta de escritura se invoca en modo `READ_ONLY`, el servidor devuelve el error `operation_mode_blocked`. Ver la [tabla de errores](/nevent-ai/developers/troubleshooting#códigos-de-error).

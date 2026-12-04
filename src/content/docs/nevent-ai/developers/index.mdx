@@ -10,7 +10,7 @@ sidebar:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-**Nevent MCP** es un servidor [Model Context Protocol](https://modelcontextprotocol.io/) que expone 52 herramientas sobre el CRM de eventos de Nevent (campañas, analíticas, segmentos, paid media, short URLs). Disponible como servicio hosted en `https://mcp.nevent.ai/mcp` y como paquete npm local (`mcp-nevent` v1.2.1).
+**Nevent MCP** es un servidor [Model Context Protocol](https://modelcontextprotocol.io/) que expone 96 herramientas sobre el CRM de eventos de Nevent (analíticas, eventos y entradas, contactos, segmentos, campañas, canales, plantillas, paid media, enlaces mágicos). Disponible como servicio hosted en `https://mcp.nevent.ai/` y como paquete npm local (`mcp-nevent`).
 
 ## Modos de transporte
 
@@ -18,7 +18,7 @@ Nevent MCP soporta dos modos de transporte:
 
 | Modo | Transporte | Cuándo usarlo |
 |------|-----------|---------------|
-| **Hosted (HTTP)** | Streamable HTTP sobre `https://mcp.nevent.ai/mcp` | Uso recomendado — sin instalación, OAuth 2.1, multi-tenant |
+| **Hosted (HTTP)** | Streamable HTTP sobre `https://mcp.nevent.ai/` | Uso recomendado — sin instalación, OAuth 2.1, multi-tenant |
 | **Local (stdio)** | stdin/stdout vía `npx mcp-nevent` | Desarrollo local, integraciones CI/CD, acceso desde Claude Code |
 
 ## Arquitectura
@@ -71,7 +71,8 @@ src/
 
 - **SessionClients** provee rotación atómica de JWT — si un tenant switch o un 401 refresh falla a mitad de vuelo, ninguno de los dos clientes (data ni paid media) se actualiza.
 - **TTL caches** (5 min) en `DataClient` para capabilities y segmentation criteria reducen las llamadas a la API en invocaciones repetidas dentro de una sesión.
-- **Operation mode guard** (`READ_ONLY` / `STANDARD` / `FULL`) controla qué write tools están disponibles, protegiendo contra mutaciones accidentales.
+- **Permisos por rol (hosted).** En el servicio hosted no hay modos de operación: las herramientas de escritura solo las puede usar un usuario con rol de Admin u Owner en Nevent, y las acciones con efecto real piden confirmación explícita.
+- **Operation mode guard (instalación local).** En la instalación local, `READ_ONLY` / `STANDARD` / `FULL` controla qué write tools están disponibles, protegiendo contra mutaciones accidentales.
 
 ## Paquete npm
 
@@ -108,6 +109,6 @@ npx mcp-nevent
 
 ## Referencia de herramientas y errores
 
-- [52 herramientas disponibles (referencia completa)](/nevent-ai/developers/herramientas)
+- [96 herramientas disponibles (referencia completa)](/nevent-ai/developers/herramientas)
 - [Códigos de error y troubleshooting](/nevent-ai/developers/troubleshooting)
 - [Modelo multi-tenant](/nevent-ai/developers/multi-tenant)

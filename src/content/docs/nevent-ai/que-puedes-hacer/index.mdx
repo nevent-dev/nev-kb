@@ -2,7 +2,7 @@
 title: Lo que puedes hacer con Nevent IA
 diataxis: explanation
 modulo: plataforma
-description: Visión completa de todas las capacidades de Nevent IA por área. Analítica, campañas, audiencias, publicidad, plantillas, tracking y más.
+description: Visión completa de todas las capacidades de Nevent IA por área. Analítica, eventos, campañas, canales, audiencias, publicidad, plantillas, enlaces mágicos y más.
 sidebar:
   order: 1
   label: Visión general
@@ -10,7 +10,7 @@ sidebar:
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-Cuando conectas Nevent IA a Claude o ChatGPT, tienes acceso a prácticamente toda la información y las acciones de tu cuenta de Nevent, todo desde la ventana de chat.
+Cuando conectas Nevent IA a Claude o ChatGPT, tienes acceso a gran parte de la información y de las acciones de tu cuenta de Nevent, todo desde la ventana de chat. Lo que puedes hacer depende de tu rol en Nevent: con rol de Admin u Owner puedes consultar y hacer cambios; con otros roles, solo consultar.
 
 Esta sección explica qué puedes hacer en cada área. No son frases de ejemplo —esas las tienes en [Frases listas para usar](/nevent-ai/frases-listas-para-usar)— sino el alcance real de cada capacidad: qué consultas puedes hacer, qué acciones puede preparar el asistente y cuáles son los límites actuales.
 
@@ -24,13 +24,23 @@ Esta sección explica qué puedes hacer en cada área. No son frases de ejemplo 
 
     [Ver analítica →](/nevent-ai/que-puedes-hacer/analitica)
   </Card>
+  <Card title="Eventos y entradas" icon="calendar">
+    Consulta cómo va cada evento y de dónde vienen sus ventas. Publica, oculta, crea cupones, invita asistentes y reenvía entradas.
+
+    [Ver eventos →](/nevent-ai/que-puedes-hacer/eventos-y-entradas)
+  </Card>
   <Card title="Campañas" icon="rocket">
-    Consulta el rendimiento de tus envíos de email, SMS y WhatsApp. Crea borradores y programa campañas sin abrir el panel de administración.
+    Consulta el rendimiento de tus envíos de email, SMS, WhatsApp y push. Crea borradores, calcula el coste, programa, pausa o cancela sin abrir el panel de administración.
 
     [Ver campañas →](/nevent-ai/que-puedes-hacer/campanas)
   </Card>
+  <Card title="Push, SMS y WhatsApp" icon="comment">
+    Calcula a cuánta gente llegaría un push, reenvía SMS fallidos, prepara plantillas de WhatsApp para Meta y consulta lo que te cobra WhatsApp.
+
+    [Ver canales →](/nevent-ai/que-puedes-hacer/canales)
+  </Card>
   <Card title="Audiencia y segmentos" icon="list-format">
-    Crea segmentos de contactos con cualquier criterio de comportamiento, compra o interacción. Previsualiza el tamaño antes de guardar.
+    Busca contactos y fans, crea segmentos con criterios de comportamiento o compra, etiqueta y retira consentimientos. Previsualiza el tamaño antes de guardar.
 
     [Ver audiencias →](/nevent-ai/que-puedes-hacer/audiencia)
   </Card>
@@ -44,13 +54,13 @@ Esta sección explica qué puedes hacer en cada área. No son frases de ejemplo 
 
     [Ver publicidad →](/nevent-ai/que-puedes-hacer/paid-media)
   </Card>
-  <Card title="Tracking de enlaces" icon="open-book">
+  <Card title="Enlaces mágicos" icon="open-book">
     Genera links de seguimiento por usuario o por canal. Mide clics, dispositivos, países y CTR de cada campaña.
 
-    [Ver tracking →](/nevent-ai/que-puedes-hacer/short-urls)
+    [Ver enlaces mágicos →](/nevent-ai/que-puedes-hacer/short-urls)
   </Card>
   <Card title="Entregabilidad" icon="warning">
-    Consulta el estado de tu dominio de envío, la tasa de supresiones y los motivos de rebote. Detecta problemas antes de que afecten a tus campañas.
+    Consulta el estado de tu dominio de envío y de tus remitentes, la tasa de supresiones y los motivos de rebote. Detecta problemas antes de que afecten a tus campañas.
 
     [Ver entregabilidad →](/nevent-ai/que-puedes-hacer/deliverability)
   </Card>
@@ -67,8 +77,8 @@ Esta sección explica qué puedes hacer en cada área. No son frases de ejemplo 
 
 Cada página de esta sección sigue la misma estructura:
 
-- **Lo que puedes preguntar:** consultas de solo lectura disponibles siempre.
-- **Lo que el asistente puede preparar por ti:** acciones disponibles en modo "Consultar y preparar" o "Consultar, preparar y enviar".
+- **Lo que puedes preguntar:** consultas que puede hacer cualquier usuario de tu cuenta, con cualquier rol.
+- **Lo que el asistente puede preparar por ti:** acciones que cambian datos. Las puede hacer un usuario con rol de Admin u Owner en Nevent, y las que tienen efecto real piden tu confirmación antes de ejecutarse.
 - **Un ejemplo real:** un flujo concreto con prompts encadenados.
 - **Lo que no puede hacer todavía:** límites actuales para que no te lleves sorpresas.
 
@@ -76,4 +86,4 @@ Si todavía no tienes Nevent IA conectado, empieza por aquí:
 
 - [Conectar con Claude](/nevent-ai/conectar-claude)
 - [Conectar con ChatGPT](/nevent-ai/conectar-chatgpt)
-- [Entender los modos de acceso](/nevent-ai/permisos-y-seguridad)
+- [Entender los permisos y la seguridad](/nevent-ai/permisos-y-seguridad)

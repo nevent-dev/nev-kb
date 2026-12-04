@@ -1,6 +1,6 @@
 ---
-title: Query and prepare email, SMS and WhatsApp campaigns
-description: Analyze the performance of your sends, create drafts and schedule email, SMS and WhatsApp campaigns without opening the admin panel.
+title: Query and prepare email, SMS, WhatsApp and push campaigns
+description: Analyze the performance of your sends, create drafts, work out the cost, schedule email, SMS, WhatsApp and push campaigns, and pause, cancel or clone the ones you already have.
 sidebar:
   order: 3
 ---
@@ -15,7 +15,7 @@ Sofía, community manager of a nightclub, schedules between two and three email 
 
 ## What you can ask
 
-Available in "Read-only" mode and above:
+Queries that any user with access to your Nevent account can make:
 
 - "Which campaigns sent this month had an open rate above 25%?"
 - "Show me the performance of the last email campaign — opens, clicks, unsubscribes and bounces"
@@ -25,19 +25,25 @@ Available in "Read-only" mode and above:
 - "How many people unsubscribed from the last email?"
 - "What time of day has the best open rate across my last 10 campaigns?"
 - "Give me the full analysis of the 'Season opening' campaign with anomaly detection"
+- "List the recipients of the last campaign"
+- "Why did the last campaign bounce? And why did so many people unsubscribe?"
+- "How many SMS were delivered and how many failed in the 'Door notice' campaign?"
 
 ## What the assistant can prepare for you
 
-<Badge text="Read and prepare" variant="tip" /> Available in Read and prepare mode or higher.
+<Badge text="Admin or Owner role" variant="tip" /> These actions change data, so your user needs the Admin or Owner role in Nevent. With other roles, the assistant can only query.
 
 Beyond querying, the assistant can:
 
-- **Create a campaign draft** — specify the channel (email, SMS, WhatsApp), the target segment and the template, and the assistant builds the draft in your account
-- **Schedule a send** — give it the date and time and the assistant schedules the campaign (always with your explicit confirmation before scheduling)
+- **Create a campaign draft** — specify the channel (email, SMS, WhatsApp or push), the target segment and the template, and the assistant builds the draft in your account
+- **Choose which sender it goes out from** — if you have several senders, you can ask for the campaign to go out from a specific one; otherwise it uses the default
+- **Work out what it costs and how many people it reaches** — before scheduling, the assistant gives you the campaign's cost and audience without sending anything
+- **Schedule a send** — give it the date and time and the assistant schedules the campaign, always with your explicit confirmation after you've seen the cost and the audience
+- **Pause, cancel, reschedule, clone or stop** — manage campaigns that already exist: pause a scheduled campaign, cancel it so it doesn't go out, change its date (this is also how you resume a paused one), clone it as a new draft or stop one that is being sent
 - **Generate analysis and insights** — the assistant detects anomalous patterns, compares with previous campaigns and suggests improvements
 
 :::caution[Important]
-Scheduling or launching campaigns requires your explicit confirmation. The assistant always asks for confirmation before scheduling a send. It never does it automatically.
+Scheduling, cancelling, stopping or rescheduling a campaign requires your explicit confirmation. The assistant shows you what is going to happen first and never does it automatically. If you stop a campaign that is being sent, what has already gone out cannot be recalled.
 :::
 
 ## How Sofía uses it on a Wednesday afternoon
@@ -56,6 +62,10 @@ The assistant analyzes the campaign in depth: the subject line was longer than u
 
 The assistant creates the draft in the Nevent account. Sofía reviews it in the panel and adjusts the subject line.
 
+> "How much would it cost and how many people would it reach?"
+
+The assistant works out the cost and the audience without sending anything and shows them to Sofía.
+
 > "Schedule that draft for Wednesday at 18:00"
 
 The assistant asks for confirmation, Sofía confirms, and the campaign is scheduled.
@@ -71,7 +81,7 @@ The whole process: ten minutes. Before it took twice as long and she still skipp
 ## What it cannot do yet
 
 - It cannot edit the HTML content or design of an already-created campaign (that is done in the Nevent visual editor)
-- It cannot send campaigns instantly without explicit confirmation
+- It does not send, cancel or stop anything without your explicit confirmation
 - It does not manage campaigns on external channels not integrated with Nevent (Mailchimp, Brevo, etc.)
 - Creating multichannel campaigns in a single step (email + SMS + WhatsApp simultaneously) requires separate steps
 

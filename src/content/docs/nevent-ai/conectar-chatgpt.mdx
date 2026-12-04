@@ -8,7 +8,7 @@ sidebar:
   order: 4
 ---
 
-ChatGPT también puede conectarse a Nevent IA para que puedas consultar y gestionar tus datos de eventos desde el chat. El proceso es similar al de Claude: introduces la URL del servidor y autorizas con tu cuenta de Nevent.
+ChatGPT también puede conectarse a Nevent IA para que puedas consultar y gestionar tus datos de eventos desde el chat. El proceso es similar al de Claude y lo haces tú mismo: introduces la URL del servidor e inicias sesión con tu cuenta de Nevent. No hay claves ni tokens que pedir a nadie.
 
 El tiempo estimado es de unos 2-3 minutos.
 
@@ -16,7 +16,7 @@ El tiempo estimado es de unos 2-3 minutos.
 
 Necesitas tener:
 - Una cuenta en [ChatGPT](https://chatgpt.com) con plan Plus, Pro o Team (los conectores MCP requieren plan de pago)
-- Una cuenta activa en [Nevent](https://admin.nevent.es) con acceso de administrador
+- Una cuenta activa en [Nevent](https://admin.nevent.es). Con cualquier rol puedes consultar datos; para que ChatGPT pueda hacer cambios necesitas rol de Admin u Owner (ver [Permisos y seguridad](/nevent-ai/permisos-y-seguridad))
 
 :::note[Nota]
 La disponibilidad de conectores MCP en ChatGPT puede variar según la región y el tipo de cuenta. Si no ves la opción de conectores en tu configuración, comprueba que tu plan lo incluye o consulta la documentación oficial de OpenAI.
@@ -49,10 +49,10 @@ Haz clic en ese botón.
 Aparece un campo para introducir la URL del servidor. Escribe:
 
 ```
-https://mcp.nevent.ai/mcp
+https://mcp.nevent.ai/
 ```
 
-{/* TODO: captura — formulario con el campo URL y "https://mcp.nevent.ai/mcp" introducido. Guardar en /images/guias/nevent-ai/conectar-chatgpt/paso-4.png */}
+{/* TODO: captura — formulario con el campo URL y "https://mcp.nevent.ai/" introducido. Guardar en /images/guias/nevent-ai/conectar-chatgpt/paso-4.png */}
 
 Haz clic en **Save** o **Add** para continuar.
 
@@ -62,10 +62,10 @@ ChatGPT lanzará el flujo de autorización OAuth. Se abre la pantalla de login d
 
 {/* TODO: captura — ventana de autorización OAuth con el formulario de login de Nevent. Guardar en /images/guias/nevent-ai/conectar-chatgpt/paso-5.png */}
 
-Introduce tu email y contraseña de Nevent Admin y confirma el acceso. Nevent te pedirá que confirmes que autorizas el acceso desde ChatGPT.
+Inicia sesión con tu cuenta de Nevent (la misma que usas en el panel de administración) y confirma el acceso. Nevent te pedirá que confirmes que autorizas el acceso desde ChatGPT.
 
 :::note[Nota]
-Como en Claude, esta autorización usa OAuth 2.1. ChatGPT nunca recibe tu contraseña de Nevent, solo un token temporal de sesión que caduca automáticamente.
+Como en Claude, esta autorización usa OAuth 2.1. ChatGPT nunca recibe tu contraseña de Nevent, solo un acceso temporal que caduca automáticamente.
 :::
 
 ## Paso 6: verifica que el conector está activo
@@ -95,5 +95,5 @@ Si tu cuenta de ChatGPT no tiene la sección de conectores MCP disponible, puede
 ## Siguiente paso
 
 - [Ver todos los casos de uso con ejemplos](/nevent-ai/casos-practicos/)
-- [Entender los permisos y modos de acceso](/nevent-ai/permisos-y-seguridad)
+- [Entender los permisos y la seguridad](/nevent-ai/permisos-y-seguridad)
 - [Preguntas frecuentes](/nevent-ai/preguntas-frecuentes)

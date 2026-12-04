@@ -1,6 +1,6 @@
 ---
 title: Create and manage audience segments with a phrase
-description: Build contact segments using behavioral, purchase or interaction criteria. Preview the size before saving.
+description: Look up contacts and fans, build segments with behavioral or purchase criteria, work out reach by channel, label contacts and withdraw consents.
 sidebar:
   order: 4
 ---
@@ -15,7 +15,7 @@ Marta organizes a jazz festival with 18,000 annual attendees. Three weeks before
 
 ## What you can ask
 
-Available in "Read-only" mode and above:
+Queries that any user with access to your Nevent account can make:
 
 - "List all my saved segments with the number of contacts in each one"
 - "How many people are in the 'VIP attendees' segment?"
@@ -24,15 +24,34 @@ Available in "Read-only" mode and above:
 - "Preview how many people would be in a segment of attendees from Barcelona who have bought in the last 12 months"
 - "What values can I use to filter by city?"
 
+**Contacts and fans**
+
+- "Find Marta López and show me her profile"
+- "What has Marta López bought and which events has she been to?"
+- "Who are my top 20 fans by total spend?"
+- "What interactions has this contact had with my emails, push and SMS in the last 90 days?"
+- "What labels and custom fields do I have available?"
+- "How many people in the 'Active fans' segment can I reach by email, SMS, WhatsApp and push?"
+- "How is the contact import I started this morning going?"
+- "How much do the 'Loyal' and 'VIP buyers' segments overlap?" (the assistant gives a rough estimate)
+
 ## What the assistant can prepare for you
 
-<Badge text="Read and prepare" variant="tip" /> Available in Read and prepare mode or higher.
+<Badge text="Admin or Owner role" variant="tip" /> These actions change data, so your user needs the Admin or Owner role in Nevent. With other roles, the assistant can only query.
 
 Beyond querying, the assistant can:
 
 - **Create a new segment** — describe in plain language who they are, and the assistant builds the filters and saves it to your account
 - **Update an existing segment** — modify the criteria of an already-saved segment without having to rebuild it from scratch
 - **Preview before saving** — the assistant always calculates the estimated segment size before persisting it, so you can confirm it makes sense
+- **Clone or refresh a segment** — make a copy to try a variant, or recalculate the data of one that hasn't been updated in a while
+- **Label contacts** — create labels and assign or remove them
+- **Edit a contact's profile** — change their personal data or custom fields (one contact at a time)
+- **Withdraw a consent** — if a contact asks you to stop writing to them by email, push, SMS or WhatsApp, the assistant withdraws it, always with your confirmation
+
+Consent can only be **withdrawn, never granted**: signing someone up or re-enabling marketing consent can only be done by the fan.
+
+For privacy, the assistant does not return data such as a contact's tax ID (DNI or NIF), date of birth or social media handles, and in some answers you will see emails partially hidden (for example `a***@domain.com`).
 
 The preview is especially useful: if you describe a segment that is too restrictive and the result is "23 people," you know you need to broaden the criteria before using it in a campaign.
 

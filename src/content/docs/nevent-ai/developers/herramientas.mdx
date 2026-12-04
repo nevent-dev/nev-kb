@@ -2,13 +2,15 @@
 title: Referencia de herramientas de Nevent MCP
 diataxis: reference
 modulo: plataforma
-description: Las 52 herramientas disponibles en Nevent MCP agrupadas por categoría — analytics, campañas, plantillas, entregabilidad, paid media, short URLs y segmentos.
+description: Las 96 herramientas disponibles en Nevent MCP agrupadas por categoría — analytics, eventos, contactos, campañas, canales, plantillas, entregabilidad, paid media, enlaces mágicos y segmentos.
 sidebar:
   label: "Herramientas disponibles"
   order: 7
 ---
 
-Nevent MCP expone 52 herramientas organizadas en 7 categorías. Las herramientas de lectura están disponibles en todos los modos de operación. Las herramientas de escritura requieren modo `STANDARD` o `FULL`.
+Nevent MCP expone 96 herramientas. Las primeras secciones de esta página recogen las 52 herramientas originales; después tienes las 44 que se han añadido (eventos, contactos, acciones sobre campañas y eventos, canales y configuración de envío).
+
+**En el servicio hosted (`https://mcp.nevent.ai/`) no hay modos de operación.** Las herramientas de lectura las puede usar cualquier usuario de la cuenta. Las que crean o cambian datos requieren que el usuario tenga rol de Admin u Owner en Nevent. Las acciones con efecto real piden confirmación explícita (`confirmed: true`) tras una vista previa. Los modos `READ_ONLY`, `STANDARD` y `FULL` solo se aplican a la instalación local; ver [instalación local](/nevent-ai/developers/instalacion-local).
 
 ## Analytics y segmentación
 
@@ -117,7 +119,7 @@ Herramientas para monitorizar la salud del dominio de envío y las supresiones.
 | `nevent_list_paid_ads` | Lista anuncios individuales con campos UTM |
 | `nevent_get_paid_ad_creative` | Creativo del anuncio: body, título, CTA, imágenes/vídeos |
 
-## Short URLs
+## Short URLs (enlaces mágicos)
 
 9 herramientas para crear, gestionar y analizar links de seguimiento.
 
@@ -132,6 +134,93 @@ Herramientas para monitorizar la salud del dominio de envío y las supresiones.
 | `nevent_create_short_url` | Escritura | Crea un nuevo short URL. Soporta customShortCode, expiresAt, tags y metadata. |
 | `nevent_update_short_url` | Escritura | Actualiza título, longUrl, isActive, tags, metadata o expiración. Los cambios aplican de inmediato. |
 | `nevent_create_bulk_user_short_urls` | Escritura | Genera variantes de seguimiento por usuario para una campaña — cada usuario recibe un link único con atribución de clics. |
+
+## Herramientas añadidas (44)
+
+### Eventos, ventas y ediciones
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_list_events` | Lista los eventos de la cuenta |
+| `nevent_get_event` | Detalle de un evento según `view`: detalles, entradas, disponibilidad, asistencia, carritos abandonados, valoraciones, line-up, tráfico web (GA4) y rendimiento de campañas |
+| `nevent_event_sales_provenance` | De dónde vienen las ventas de un evento: resumen, evolución diaria y campañas |
+| `nevent_list_sales` | Lista y busca ventas (por texto o por `purchase_id`) |
+| `nevent_list_editions` | Lista las ediciones de un evento |
+| `nevent_get_regional_settings` | Moneda, zona horaria, país e idioma de la organización activa |
+
+### Contactos y audiencia
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_search_contacts` | Busca contactos por texto |
+| `nevent_get_contact` | Ficha de un contacto según `view`: perfil, compras, eventos, actividad, asistencia e interacciones. No devuelve documento fiscal, fecha de nacimiento ni redes sociales |
+| `nevent_fan_stats` | Totales de fans y ranking de mejores fans (por gasto o por experiencias) |
+| `nevent_audience_reach` | Alcance de uno o varios segmentos por canal (email, SMS, push, WhatsApp) |
+| `nevent_list_custom_fields` | Campos personalizados disponibles |
+| `nevent_list_labels` | Etiquetas y carpetas |
+| `nevent_import_status` | Historial y estado de las importaciones de contactos |
+| `nevent_segment_analysis` | Estimación aproximada del solape entre dos segmentos y campañas que usan uno |
+
+### Cambios en la audiencia (requieren rol Admin u Owner)
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_manage_labels` | Crea, asigna y quita etiquetas |
+| `nevent_update_contact` | Edita datos personales, campos personalizados y consentimientos de **un** contacto. Los consentimientos (email, push, SMS y WhatsApp) solo se pueden retirar (`false`), nunca conceder; cada retirada requiere `confirmed: true` |
+| `nevent_manage_segment` | Duplica (`clone`) o recalcula (`refresh`) un segmento |
+
+### Campañas: lectura y acciones
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_get_campaign_metrics` | Contadores de entrega y engagement (vistas de resumen, SMS y push) |
+| `nevent_list_campaign_recipients` | Destinatarios de una campaña, contacto a contacto |
+| `nevent_get_campaign_deliverability` | Entregabilidad de una campaña: rebotes y motivos |
+| `nevent_get_campaign_unsubscribes` | Bajas generadas por una campaña |
+| `nevent_quote_campaign` | Coste y audiencia de una campaña en borrador, sin enviar nada |
+| `nevent_campaign_action` | `pause`, `cancel`, `reschedule`, `clone` o `stop`. `cancel`, `stop` y `reschedule` requieren `confirmed: true` |
+
+### Acciones sobre eventos (requieren rol Admin u Owner)
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_event_lifecycle` | `publish`, `hide`, `unhide`, `set_state` (pausar o reanudar ventas) y `clone`. Todas requieren `confirmed: true` |
+| `nevent_update_event_assistant_content` | Actualiza las preguntas frecuentes del chatbot del evento |
+| `nevent_create_coupons` | Crea un cupón con código o hasta 100 códigos generados (porcentaje o importe fijo) |
+| `nevent_list_coupons` | Lista los cupones de un evento |
+| `nevent_export_coupons` | Enlace temporal a una hoja de cálculo con los cupones. No está disponible para conexiones de solo lectura |
+| `nevent_invite_attendees` | Invita con entrada de cortesía (hasta 25 personas por llamada) |
+| `nevent_ticket_support` | Reenvía una entrada o cambia su titular |
+
+### Canales: WhatsApp, push, SMS, newsletters y registros
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_list_whatsapp_templates` | Plantillas de WhatsApp: listado, aprobadas, una en detalle y coste facturado por Meta |
+| `nevent_manage_whatsapp_template` | Crea, edita o borra un **borrador** de plantilla |
+| `nevent_submit_whatsapp_template` | Envía un borrador a Meta para su revisión |
+| `nevent_preview_channel_send` | Vista previa sin enviar: a cuántos usuarios llegaría un push a toda la app y cuántos SMS se pueden reenviar |
+| `nevent_send_push` | Envía un push a **todos** los usuarios de la app, ahora |
+| `nevent_resend_sms` | Reenvía los SMS fallidos de una campaña terminada |
+| `nevent_newsletter_stats` | Formularios de newsletter, cifras de suscriptores y tráfico (sin lista de suscriptores) |
+| `nevent_list_registrations` | Registros de landing pendientes de aprobación, con datos personales enmascarados |
+| `nevent_review_registrations` | Aprueba o rechaza registros pendientes |
+
+`nevent_send_push`, `nevent_resend_sms` y `nevent_submit_whatsapp_template` funcionan en dos pasos: la primera llamada, sin `confirmed`, no cambia nada y devuelve una vista previa con un `confirmation_token`; la segunda llamada debe repetir los mismos parámetros con `confirmed: true` y ese token. El token es válido durante 10 minutos y solo para esa acción. Si cambia la audiencia o el contenido, se devuelve una vista previa nueva en lugar de enviar.
+
+### Configuración de envío y biblioteca de medios
+
+| Herramienta | Descripción |
+|-------------|-------------|
+| `nevent_sending_setup` | Remitentes, dominios de envío (DKIM, SPF, DNS) y qué bloquea un remitente para una campaña. Solo lectura; las direcciones se enmascaran en accesos restringidos |
+| `nevent_list_short_url_destinations` | Destinos disponibles para enlaces mágicos |
+| `nevent_list_images` | Lista las imágenes de la biblioteca de medios |
+| `nevent_upload_image` | Sube una imagen a la biblioteca |
+| `nevent_delete_image` | Borra una imagen de la biblioteca |
+
+### Límites
+
+Cada usuario puede ejecutar hasta 60 llamadas de escritura por hora y organización; las de lectura no tienen límite. Pasado el límite, la herramienta devuelve el error `write_rate_limit_exceeded` y no ejecuta nada.
 
 ## Siguiente paso
 

@@ -7,7 +7,9 @@ sidebar:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Claude Desktop loads MCP servers from a JSON configuration file. This file is edited manually — Claude Desktop has no graphical interface for managing MCP servers.
+This page explains how to install the **local** (stdio) Nevent MCP server by editing the Claude Desktop configuration file. If you just want to use Nevent AI with your account, you don't need it: add the connector from Settings → Connectors, as explained in [How to connect your Nevent account to Claude](/en/nevent-ai/connect-claude/).
+
+Claude Desktop loads local MCP servers from a JSON configuration file that is edited manually.
 
 ## Configuration file location
 
@@ -109,7 +111,7 @@ To enable writes, add `NEVENT_OPERATION_MODE`:
 }
 ```
 
-Valid values are `READ_ONLY` (default), `STANDARD` and `FULL`. See the description of each mode in the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
+Valid values are `READ_ONLY` (default), `STANDARD` and `FULL`. They only apply to the local installation: in the hosted service there are no modes and access depends on your Nevent role. See the description of each mode in the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
 
 ## Path with system environment variables (macOS)
 
