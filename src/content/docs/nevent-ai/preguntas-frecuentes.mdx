@@ -10,12 +10,11 @@ sidebar:
 
 ## ¿Necesito permisos de administrador en Nevent para usar Nevent IA?
 
-Para conectarlo, necesitas poder iniciar sesión con tu cuenta en [admin.nevent.es](https://admin.nevent.es). Una vez conectado, lo que puedes hacer depende de tu rol en Nevent:
+Sí, necesitas una cuenta de Nevent con rol **Admin u Owner**. Para conectarlo, debes poder iniciar sesión con tu cuenta en [admin.nevent.es](https://admin.nevent.es), y ese acceso solo lo tienen esos roles. Con otros roles (por ejemplo, Staff o usuario final) no se puede iniciar sesión en el conector.
 
-- Con rol **Admin u Owner** puedes consultar datos y también hacer cambios (crear campañas y segmentos, publicar eventos, invitar asistentes, etc.).
-- Con cualquier otro rol puedes consultar datos, pero no cambiar nada.
+Una vez conectado, puedes consultar datos y también hacer cambios (crear campañas y segmentos, publicar eventos, invitar asistentes, etc.). Algunas consultas o acciones concretas pueden estar limitadas a uno de los dos roles.
 
-No hay ningún modo que activar. Si el asistente te dice que no tienes permiso, es por tu rol: el Owner de tu organización puede cambiarlo desde el panel de administración.
+No hay ningún modo que activar. Si el asistente te dice que no tienes permiso, es por tu rol: el Owner de tu organización puede revisarlo desde el panel de administración.
 
 ## ¿Qué versiones de Claude y ChatGPT son compatibles?
 
@@ -38,7 +37,7 @@ El asistente responderá con una aclaración. Si la pregunta es ambigua, te pedi
 Si el asistente responde que no tiene acceso a esa información, comprueba:
 1. Que el conector de Nevent está activo en esa sesión
 2. Que los datos que buscas existen en tu cuenta
-3. Que tu rol en Nevent te permite acceder a esa función (para hacer cambios necesitas rol de Admin u Owner)
+3. Que tu rol en Nevent te permite acceder a esa función (hace falta rol de Admin u Owner para conectar, y algunas funciones concretas pueden estar limitadas a uno de los dos roles)
 
 ## ¿Funciona con una cuenta de equipo? ¿Pueden usar Nevent IA varios miembros?
 
@@ -50,7 +49,7 @@ No se comparte ningún token entre usuarios. Si Ana conecta Nevent IA en su Clau
 
 No. Nevent IA solo ejecuta acciones cuando tú se las pides explícitamente. El asistente no toma iniciativas por su cuenta.
 
-Además, las acciones que cambian datos (crear campañas, crear segmentos, programar envíos) solo las puede hacer un usuario con rol de Admin u Owner, y las que tienen efecto real sobre tus fans (enviar, cancelar, publicar, invitar...) siempre te piden confirmación después de enseñarte lo que va a pasar. Con otros roles, el asistente solo puede consultar datos.
+Además, las acciones que cambian datos (crear campañas, crear segmentos, programar envíos) solo las puede hacer un usuario con rol de Admin u Owner (los roles que pueden conectar), y las que tienen efecto real sobre tus fans (enviar, cancelar, publicar, invitar...) siempre te piden confirmación después de enseñarte lo que va a pasar.
 
 ## ¿Cómo sé en qué organización está trabajando la IA?
 
@@ -60,7 +59,7 @@ Si tienes acceso a varias organizaciones, puedes pedirle a la IA que liste las o
 
 ## ¿Qué pasa con mis datos? ¿Los usa la IA para entrenarse?
 
-No. Los datos de tu cuenta de Nevent que aparecen en las conversaciones no se usan para entrenar los modelos de lenguaje de Anthropic ni de OpenAI. Tus datos están alojados en servidores de Nevent en la Unión Europea, y lo que el asistente consulta se usa solo dentro del contexto de la conversación.
+No. Los datos de tu cuenta de Nevent que aparecen en las conversaciones no se usan para entrenar los modelos de lenguaje de Anthropic ni de OpenAI. El conector y la API de Nevent se ejecutan en AWS, región eu-west-1 (Irlanda), y lo que el asistente consulta se usa solo dentro del contexto de la conversación.
 
 Para más detalles, consulta la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad).
 

@@ -21,7 +21,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 In this tutorial you'll connect Nevent to Claude and make three real queries about your account: your recent campaigns, an audience segment, and an event's data. By the end you'll know how the assistant works and be able to use it in your day-to-day.
 
-You don't need any technical knowledge. You only need an active Nevent account and access to Claude (on the web or in the desktop app).
+You don't need any technical knowledge. You only need an active Nevent account with the Admin or Owner role and access to Claude (on the web or in the desktop app).
 
 **Estimated time: about ten minutes.**
 
@@ -43,7 +43,7 @@ By completing this tutorial you'll be able to:
 Check that you have:
 
 - **Access to Claude.** You can use the web version at [claude.ai](https://claude.ai) or the Claude Desktop app. Both support MCP connectors. If you'd rather use the desktop app, download it from [claude.ai/download](https://claude.ai/download).
-- **An active Nevent account.** You need to be able to sign in at [admin.nevent.es](https://admin.nevent.es) with your username and password.
+- **An active Nevent account with the Admin or Owner role.** You need to be able to sign in at [admin.nevent.es](https://admin.nevent.es) with your username and password.
 - **Claude.ai Pro plan** or higher. MCP connectors aren't available on the free plan.
 
 :::note
@@ -165,7 +165,7 @@ How many people would fall into a segment of attendees who bought in the last 6 
 The assistant calculates the estimated size before you save anything. This lets you explore your audience without committing to creating anything until the result makes sense.
 
 :::note
-Any user can list, query and preview segments (including ones that don't exist yet). Creating or saving a new segment requires the Admin or Owner role in Nevent. You can read more in the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
+You can list, query and preview segments (including ones that don't exist yet). Creating or saving a new segment also requires the Admin or Owner role in Nevent, the same one you need to connect. You can read more in the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
 :::
 
 ### Query 3: a specific event's data
@@ -198,7 +198,7 @@ You've connected Nevent to Claude and made your first real queries. Now you know
 
 - The connector is set up once. Every conversation starts its own session, which closes after a period of inactivity.
 - You can ask about campaigns, segments and events in natural language.
-- With any role, the assistant queries your data. To create campaign drafts or segments, your user needs the Admin or Owner role; there is no mode to activate.
+- You need the Admin or Owner role in Nevent: with it the assistant queries your data and can create campaign drafts or segments; there is no mode to activate.
 - Actions with a real-world effect (sending, cancelling, publishing...) are shown to you first and wait for your confirmation. See the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
 
 ---

@@ -25,7 +25,7 @@ Todas las herramientas de Nevent MCP devuelven errores estructurados con un camp
 | `missing_update_fields` | `invalid_request` | Llamada de actualización sin campos que modificar | Proporcionar al menos `name` o `definition` |
 | `tenant_required` | `invalid_request` | La herramienta requiere tenant activo | Llamar a `nevent_switch_tenant` primero |
 | `operation_mode_blocked` | `invalid_request` | Herramienta de escritura llamada en modo READ_ONLY (solo instalación local) | Establecer `NEVENT_OPERATION_MODE=STANDARD` o `FULL`. No aplica al servicio hosted |
-| `forbidden` (403) | `permission_error` | El usuario no tiene rol de Admin u Owner en la organización, o ha iniciado sesión con otra cuenta | Pedir al Owner que cambie el rol en el panel de Nevent. En el servicio hosted no hay ningún modo que activar |
+| `forbidden` (403) | `permission_error` | El rol del usuario no permite esa acción concreta en la organización, o ha iniciado sesión con otra cuenta | Pedir al Owner que cambie el rol en el panel de Nevent. En el servicio hosted no hay ningún modo que activar |
 | `confirmation_required` | `invalid_request` | La acción tiene efecto real y se llamó sin `confirmed: true` (o, en push, reenvío de SMS y plantilla a Meta, sin el `confirmation_token`) | Mostrar al usuario la vista previa devuelta y repetir con `confirmed: true` solo si acepta. El token vale 10 minutos |
 | `write_rate_limit_exceeded` | `rate_limit_error` | Más de 60 llamadas de escritura por hora de este usuario en la organización | Esperar; no se ejecutó nada |
 | `feature_gate_not_enrolled` | `not_found` | El tenant no está inscrito en el piloto de insights del proveedor | Contactar con el admin para activar `MODULE_ATTRIBUTION` |

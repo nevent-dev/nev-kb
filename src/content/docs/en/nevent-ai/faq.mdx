@@ -7,12 +7,11 @@ sidebar:
 
 ## Do I need administrator permissions in Nevent to use Nevent AI?
 
-To connect it, you need to be able to sign in with your account at [admin.nevent.es](https://admin.nevent.es). Once connected, what you can do depends on your role in Nevent:
+Yes, you need a Nevent account with the **Admin or Owner** role. To connect it, you must be able to sign in with your account at [admin.nevent.es](https://admin.nevent.es), and only those roles have that access. With other roles (for example, Staff or end user) you cannot sign in to the connector.
 
-- With the **Admin or Owner** role you can query data and also make changes (create campaigns and segments, publish events, invite attendees, etc.).
-- With any other role you can query data, but not change anything.
+Once connected, you can query data and also make changes (create campaigns and segments, publish events, invite attendees, etc.). Some specific queries or actions may be limited to one of the two roles.
 
-There is no mode to activate. If the assistant tells you that you don't have permission, it is because of your role: your organization's Owner can change it from the admin panel.
+There is no mode to activate. If the assistant tells you that you don't have permission, it is because of your role: your organization's Owner can review it from the admin panel.
 
 ## Which versions of Claude and ChatGPT are compatible?
 
@@ -35,7 +34,7 @@ The assistant will respond with a clarification. If the question is ambiguous, i
 If the assistant responds that it doesn't have access to that information, check:
 1. That the Nevent connector is active in that session
 2. That the data you're looking for exists in your account
-3. That your Nevent role allows that feature (to make changes you need the Admin or Owner role)
+3. That your Nevent role allows that feature (you need the Admin or Owner role to connect, and some specific features may be limited to one of the two roles)
 
 ## Does it work with a team account? Can multiple team members use Nevent AI?
 
@@ -47,7 +46,7 @@ No token is shared between users. If Ana connects Nevent AI in her Claude, her s
 
 No. Nevent AI only executes actions when you explicitly ask it to. The assistant does not take initiative on its own.
 
-Additionally, actions that change data (creating campaigns, creating segments, scheduling sends) can only be done by a user with the Admin or Owner role, and those with a real-world effect on your fans (sending, cancelling, publishing, inviting...) always ask for your confirmation after showing you what is going to happen. With other roles, the assistant can only query data.
+Additionally, actions that change data (creating campaigns, creating segments, scheduling sends) can only be done by a user with the Admin or Owner role (the roles that can connect), and those with a real-world effect on your fans (sending, cancelling, publishing, inviting...) always ask for your confirmation after showing you what is going to happen.
 
 ## How do I know which organization the AI is working in?
 
@@ -57,7 +56,7 @@ If you have access to multiple organizations, you can ask the AI to list the ava
 
 ## What happens with my data? Does the AI use it for training?
 
-No. The data from your Nevent account that appears in conversations is not used to train the language models of Anthropic or OpenAI. Your data is hosted on Nevent servers in the European Union, and what the assistant queries is used only within the context of the conversation.
+No. The data from your Nevent account that appears in conversations is not used to train the language models of Anthropic or OpenAI. The connector and the Nevent API run on AWS, eu-west-1 region (Ireland), and what the assistant queries is used only within the context of the conversation.
 
 For more detail, see the [permissions and security](/en/nevent-ai/permissions-and-security/) guide.
 

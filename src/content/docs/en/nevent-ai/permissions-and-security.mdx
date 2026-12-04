@@ -7,19 +7,18 @@ sidebar:
 
 Before connecting Nevent AI to your AI assistant, it helps to understand what it can do with your account and which safeguards it has. The idea is simple: **the assistant can do what you can do in Nevent, no more and no less**, and anything that has a real-world effect on your fans (sending, cancelling, publishing, inviting...) goes through your confirmation before it runs.
 
-## What you can do depends on your Nevent role
+## Which roles can use it
 
-There is no mode to activate and no setting to change. When you connect Nevent AI, the assistant works with **your Nevent user**, so its permissions are those of your role in the organization:
+There is no mode to activate and no setting to change. When you connect Nevent AI, the assistant works with **your Nevent user**, so its permissions are those of your role in the organization.
 
-| Your role in Nevent | What the assistant can do for you |
-|---|---|
-| **Admin or Owner** | Query data and also make changes: create and schedule campaigns, create segments, edit templates, publish events, invite attendees, etc. |
-| **Any other role** | Query only: metrics, lists, reports and comparisons. Any attempt to change something is rejected. |
+**You need a Nevent account with the Admin or Owner role.** These are the roles that can sign in to the admin panel, and the connector's sign-in uses that same access. With other roles (for example, Staff or end user) you cannot sign in to the connector.
 
-If you ask for something and the assistant says you don't have permission, the cause is your role (or that you signed in with a different Nevent account), not a connector setting. Your organization's Owner can change your role from the admin panel.
+With an Admin or Owner user, the assistant can query data (metrics, lists, reports and comparisons) and also make changes: create and schedule campaigns, create segments, edit templates, publish events, invite attendees, etc. Some specific queries or actions may be limited to one of the two roles.
+
+If you ask for something and the assistant says you don't have permission, the cause is your role (or that you signed in with a different Nevent account), not a connector setting. Your organization's Owner can review your role from the admin panel.
 
 :::tip[Tip]
-If you share access with an external provider or an intern, give them a role that is neither Admin nor Owner: they will be able to query data, but the assistant won't be able to change anything on their behalf.
+Giving someone access to Nevent AI is equivalent to giving them Admin or Owner access to your Nevent account. Connect it only with users you trust and, if you share access with an external provider or an intern, consider whether they should have that role.
 :::
 
 ## Anything with a real-world effect always asks for confirmation
@@ -74,7 +73,7 @@ If you work with several Nevent accounts (for example, you manage several festiv
 
 ## Data privacy
 
-- **Where your data lives.** Your account data stays on Nevent servers, in the European Union (AWS, `eu-west-1` region).
+- **Where it runs.** The connector and the Nevent API run on AWS, `eu-west-1` region (Ireland).
 - **Not used to train models.** The data from your Nevent account that the AI queries during a conversation is not used to train the language models of Anthropic (Claude) or OpenAI (ChatGPT).
 - **Masked personal data.** In the most sensitive contexts, Nevent AI returns personal data partially hidden (for example, `a***@domain.com`): in the list of landing registrations, in invitation results, or in sender addresses when the session is restricted.
 - **What is stored.** Nevent does not store the text of your conversations with the assistant. It does record which actions are run on your account (so they can be audited), with personal data masked.

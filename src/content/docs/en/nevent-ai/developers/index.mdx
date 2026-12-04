@@ -68,7 +68,7 @@ src/
 
 - **SessionClients** provides atomic JWT rotation — if a tenant switch or 401 refresh fails mid-flight, neither client (data nor paid media) is updated.
 - **TTL caches** (5 min) in `DataClient` for capabilities and segmentation criteria reduce API calls on repeated invocations within a session.
-- **Role-based permissions (hosted).** The hosted service has no operation modes: write tools can only be used by a user with the Admin or Owner role in Nevent, and actions with a real-world effect ask for explicit confirmation.
+- **Role-based permissions (hosted).** The hosted service has no operation modes: the hosted service sign-in only accepts users with the Admin or Owner role in Nevent, who are the ones that can use the read and write tools, and actions with a real-world effect ask for explicit confirmation.
 - **Operation mode guard (local installation).** In the local installation, `READ_ONLY` / `STANDARD` / `FULL` controls which write tools are available, protecting against accidental mutations.
 
 ## npm package

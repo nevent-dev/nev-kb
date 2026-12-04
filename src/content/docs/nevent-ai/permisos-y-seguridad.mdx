@@ -10,19 +10,18 @@ sidebar:
 
 Antes de conectar Nevent IA a tu asistente de IA, es útil entender qué puede hacer con tu cuenta y qué salvaguardas tiene. La idea es sencilla: **el asistente puede hacer lo mismo que tú puedes hacer en Nevent, ni más ni menos**, y todo lo que tiene efecto real en tus fans (enviar, cancelar, publicar, invitar...) pasa por una confirmación tuya antes de ejecutarse.
 
-## Qué puedes hacer depende de tu rol en Nevent
+## Qué roles pueden usarlo
 
-No hay ningún modo que activar ni ningún ajuste que cambiar. Cuando conectas Nevent IA, el asistente trabaja con **tu usuario de Nevent**, así que sus permisos son los de tu rol en la organización:
+No hay ningún modo que activar ni ningún ajuste que cambiar. Cuando conectas Nevent IA, el asistente trabaja con **tu usuario de Nevent**, así que sus permisos son los de tu rol en la organización.
 
-| Tu rol en Nevent | Qué puede hacer el asistente por ti |
-|---|---|
-| **Admin u Owner** | Consultar datos y también hacer cambios: crear y programar campañas, crear segmentos, editar plantillas, publicar eventos, invitar asistentes, etc. |
-| **Resto de roles** | Solo consultar: métricas, listados, informes y comparativas. Cualquier intento de cambiar algo se rechaza. |
+**Necesitas una cuenta de Nevent con rol Admin u Owner.** Son los roles con los que se entra en el panel de administración, y el inicio de sesión del conector usa ese mismo acceso. Con otros roles (por ejemplo, Staff o usuario final) no se puede iniciar sesión en el conector.
 
-Si le pides algo y el asistente te dice que no tienes permiso, la causa es tu rol (o que has iniciado sesión con otra cuenta de Nevent), no un ajuste del conector. El Owner de tu organización puede cambiar tu rol desde el panel de administración.
+Con un usuario Admin u Owner, el asistente puede consultar datos (métricas, listados, informes y comparativas) y también hacer cambios: crear y programar campañas, crear segmentos, editar plantillas, publicar eventos, invitar asistentes, etc. Algunas consultas o acciones concretas pueden estar limitadas a uno de los dos roles.
+
+Si le pides algo y el asistente te dice que no tienes permiso, la causa es tu rol (o que has iniciado sesión con otra cuenta de Nevent), no un ajuste del conector. El Owner de tu organización puede revisar tu rol desde el panel de administración.
 
 :::tip[Consejo]
-Si compartes acceso con un proveedor externo o con alguien de prácticas, dale un rol que no sea Admin ni Owner: podrá consultar datos, pero el asistente no podrá cambiar nada en su nombre.
+Dar acceso a Nevent IA equivale a dar acceso de Admin u Owner a tu cuenta de Nevent. Conéctalo solo con usuarios en los que confíes y, si compartes el acceso con un proveedor externo o con alguien de prácticas, valora si debe tener ese rol.
 :::
 
 ## Lo que tiene efecto real siempre pide confirmación
@@ -77,7 +76,7 @@ Si trabajas con varias cuentas de Nevent (por ejemplo, gestionas varios festival
 
 ## Privacidad de los datos
 
-- **Dónde están tus datos.** Los datos de tu cuenta permanecen en los servidores de Nevent, en la Unión Europea (AWS, región `eu-west-1`).
+- **Dónde se ejecuta.** El conector y la API de Nevent se ejecutan en AWS, región `eu-west-1` (Irlanda).
 - **No se usan para entrenar modelos.** Los datos de tu cuenta de Nevent que consulta la IA durante una conversación no se usan para entrenar los modelos de lenguaje de Anthropic (Claude) ni de OpenAI (ChatGPT).
 - **Datos personales enmascarados.** En los contextos más sensibles, Nevent IA devuelve los datos personales parcialmente ocultos (por ejemplo, `a***@dominio.com`): en el listado de registros de una landing, en los resultados de invitaciones o en las direcciones de remitente cuando la sesión es de solo lectura.
 - **Qué se guarda.** Nevent no almacena el texto de tus conversaciones con el asistente. Sí registra qué acciones se ejecutan en tu cuenta (para poder auditarlas), y lo hace con los datos personales enmascarados.
