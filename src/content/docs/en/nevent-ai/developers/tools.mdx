@@ -7,7 +7,7 @@ sidebar:
 
 Nevent AI exposes 96 tools. The first sections of this page cover the 52 original tools; after them you will find the 44 added since (events, contacts, campaign and event actions, channels and sending setup).
 
-**The hosted service (`https://mcp.nevent.ai/`) has no operation modes.** Read tools can be used by any user of the account. Tools that create or change data require the user to have the Admin or Owner role in Nevent. Actions with a real-world effect ask for explicit confirmation (`confirmed: true`) after a preview. The `READ_ONLY`, `STANDARD` and `FULL` modes only apply to the local installation; see [local installation](/en/nevent-ai/developers/local-installation/).
+**The hosted service (`https://mcp.nevent.ai/`) has no operation modes.** Sign-in only accepts users with the Admin or Owner role in Nevent; other roles cannot connect. Many Nevent endpoints (analytics, campaigns, segments, short links...) also require those roles, so read or write tools may return `forbidden` for specific actions limited to one of the two roles. Actions with a real-world effect ask for explicit confirmation (`confirmed: true`) after a preview. The `READ_ONLY`, `STANDARD` and `FULL` modes only apply to the local installation; see [local installation](/en/nevent-ai/developers/local-installation/).
 
 ## Analytics and segmentation
 

@@ -10,7 +10,7 @@ sidebar:
 
 Nevent MCP expone 96 herramientas. Las primeras secciones de esta página recogen las 52 herramientas originales; después tienes las 44 que se han añadido (eventos, contactos, acciones sobre campañas y eventos, canales y configuración de envío).
 
-**En el servicio hosted (`https://mcp.nevent.ai/`) no hay modos de operación.** Las herramientas de lectura las puede usar cualquier usuario de la cuenta. Las que crean o cambian datos requieren que el usuario tenga rol de Admin u Owner en Nevent. Las acciones con efecto real piden confirmación explícita (`confirmed: true`) tras una vista previa. Los modos `READ_ONLY`, `STANDARD` y `FULL` solo se aplican a la instalación local; ver [instalación local](/nevent-ai/developers/instalacion-local).
+**En el servicio hosted (`https://mcp.nevent.ai/`) no hay modos de operación.** El inicio de sesión solo admite usuarios con rol de Admin u Owner en Nevent; con otros roles no se puede conectar. Muchos endpoints de Nevent (analítica, campañas, segmentos, enlaces cortos...) exigen además esos roles, así que las herramientas, de lectura o de escritura, pueden devolver `forbidden` en acciones concretas limitadas a uno de los dos roles. Las acciones con efecto real piden confirmación explícita (`confirmed: true`) tras una vista previa. Los modos `READ_ONLY`, `STANDARD` y `FULL` solo se aplican a la instalación local; ver [instalación local](/nevent-ai/developers/instalacion-local).
 
 ## Analytics y segmentación
 

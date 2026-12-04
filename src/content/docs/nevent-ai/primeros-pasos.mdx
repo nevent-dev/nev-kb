@@ -28,7 +28,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 En este tutorial conectarás Nevent a Claude y harás tres consultas reales sobre tu cuenta: tus campañas recientes, un segmento de audiencia y los datos de un evento. Al terminar sabrás cómo funciona el asistente y podrás usarlo en tu día a día.
 
-No necesitas saber nada técnico. Solo necesitas una cuenta activa en Nevent y acceso a Claude (en la web o en la aplicación de escritorio).
+No necesitas saber nada técnico. Solo necesitas una cuenta activa en Nevent con rol Admin u Owner y acceso a Claude (en la web o en la aplicación de escritorio).
 
 **Tiempo estimado: unos diez minutos.**
 
@@ -50,7 +50,7 @@ Al completar este tutorial serás capaz de:
 Comprueba que tienes:
 
 - **Acceso a Claude.** Puedes usar la versión web en [claude.ai](https://claude.ai) o la aplicación de escritorio Claude Desktop. Ambas admiten conectores MCP. Si prefieres la aplicación de escritorio, descárgala desde [claude.ai/download](https://claude.ai/download).
-- **Una cuenta activa en Nevent.** Debes poder entrar en [admin.nevent.es](https://admin.nevent.es) con tu usuario y contraseña.
+- **Una cuenta activa en Nevent con rol Admin u Owner.** Debes poder entrar en [admin.nevent.es](https://admin.nevent.es) con tu usuario y contraseña.
 - **Plan Pro de Claude.ai** o superior. Los conectores MCP no están disponibles en el plan gratuito.
 
 :::note
@@ -172,7 +172,7 @@ El asistente te devuelve la lista de segmentos que tienes en Nevent con el recue
 El asistente calcula el tamaño estimado antes de que guardes nada. Esto te permite explorar tu audiencia sin comprometerte a crear nada hasta que el resultado tenga sentido.
 
 :::note
-Cualquier usuario puede listar, consultar y previsualizar segmentos (incluidos los que todavía no existen). Crear o guardar un segmento nuevo requiere rol de Admin u Owner en Nevent. Puedes leer más en la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
+Puedes listar, consultar y previsualizar segmentos (incluidos los que todavía no existen). Crear o guardar un segmento nuevo también requiere rol de Admin u Owner en Nevent, el mismo que necesitas para conectar. Puedes leer más en la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
 :::
 
 ### Consulta 3: los datos de un evento concreto
@@ -205,7 +205,7 @@ Has conectado Nevent a Claude y has hecho tus primeras consultas reales. Ahora s
 
 - El conector se configura una sola vez. Cada conversación inicia una sesión propia, que se cierra tras un tiempo sin actividad.
 - Puedes preguntar sobre campañas, segmentos y eventos en lenguaje natural.
-- Con cualquier rol, el asistente consulta tus datos. Para crear borradores de campañas o segmentos tu usuario necesita rol de Admin u Owner; no hay ningún modo que activar.
+- Necesitas rol de Admin u Owner en Nevent: con él el asistente consulta tus datos y puede crear borradores de campañas o segmentos; no hay ningún modo que activar.
 - Las acciones con efecto real (enviar, cancelar, publicar...) te las enseña antes y esperan tu confirmación. Consulta la guía de [permisos y seguridad](/nevent-ai/permisos-y-seguridad/).
 
 ---
