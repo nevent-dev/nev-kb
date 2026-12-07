@@ -20,7 +20,7 @@ import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
   "author": { "@type": "Organization", "name": "Nevent", "url": "https://nevent.ai" },
   "publisher": { "@type": "Organization", "name": "Nevent" },
   "datePublished": "2026-06-02",
-  "dateModified": "2026-06-02",
+  "dateModified": "2026-12-07",
   "about": [
     { "@type": "Thing", "name": "Event attendance segmentation" },
     { "@type": "Thing", "name": "Ticket purchase history" },
@@ -58,6 +58,29 @@ El número de eventos es uno de los mejores indicadores de fidelidad. Imagina qu
 
 También puedes usarlo al revés: fans que solo han asistido a un evento son "nuevos compradores" y merecen una comunicación de bienvenida distinta a la de los veteranos.
 
+## ¿Qué eventos cuenta «Número de eventos con entrada»?
+
+El criterio **Número de eventos con entrada** (categoría **Asistencia**) cuenta en cuántos eventos distintos tiene el fan una entrada vigente, haya entrado o no. Además del operador (**Al menos**, **Exactamente**, **Como máximo**, **Entre**…) y del número, eliges qué eventos entran en la cuenta:
+
+- **Todos los eventos**: cuenta cualquier evento con entrada. Por defecto no cuenta los complementos; si quieres sumarlos, marca **Contar también alojamiento y transporte**.
+- **Solo estos eventos**: cuenta solo los eventos que elijas en el selector **Elige los eventos**.
+
+![Editor de segmentos con el criterio Asistencia → "Número de eventos con entrada", operador "Al menos", valor 2, ámbito "Todos los eventos" y la casilla "Contar también alojamiento y transporte" sin marcar; a la derecha, la vista previa con 1.864 miembros estimados](/images/guias/segmentacion/capacidades/asistencia/paso-1-todos-los-eventos.png)
+
+Al elegir **Solo estos eventos**, aparece el selector con un buscador (**Buscar evento**). Cada evento muestra su fecha, y los complementos llevan la marca **Complemento**. Puedes elegir varios eventos a la vez.
+
+![Selector "Elige los eventos" desplegado con el buscador "Buscar evento" y la lista de eventos con su fecha; debajo, el aviso "Elige al menos un evento para completar el criterio." y la vista previa en "Criterios incompletos"](/images/guias/segmentacion/capacidades/asistencia/paso-2-elige-los-eventos.png)
+
+Mientras no haya ningún evento elegido, el criterio queda incompleto: el selector avisa con **Elige al menos un evento para completar el criterio.** y la vista previa muestra **Criterios incompletos**. Si quitas el último evento de la lista, pasa lo mismo: el criterio no se amplía a todos los eventos.
+
+![Criterio "Número de eventos con entrada" con "Al menos" 2 y "Solo estos eventos" con tres eventos elegidos; la vista previa estima 337 miembros](/images/guias/segmentacion/capacidades/asistencia/paso-3-solo-estos-eventos.png)
+
+:::note[Segmentos guardados antes de este cambio]
+Los segmentos que ya usaban este criterio se abren con **Todos los eventos** y la casilla **Contar también alojamiento y transporte** marcada. Si los guardas sin tocar nada, siguen seleccionando a las mismas personas.
+:::
+
+Para contar ediciones en lugar de eventos sueltos, usa el criterio **Número de ediciones con entrada**, que cuenta cada edición una vez y no incluye los complementos.
+
 ## ¿Para qué sirve "días desde última asistencia"?
 
 Este criterio mide cuánto tiempo lleva el fan sin acudir a ninguno de tus eventos. Es el equivalente al criterio de Recency en el modelo RFM. Imagina que quieres lanzar una campaña de reactivación: seleccionas fans que no han asistido en más de 180 días pero que sí asistieron en el pasado. Esa audiencia conoce tu marca y solo necesita el empujón adecuado para volver.
@@ -76,6 +99,7 @@ Imagina que llevas tres años haciendo conciertos de jazz y rock en Madrid. Quie
 - La ciudad del evento y la ciudad del fan son criterios distintos: un fan puede desplazarse.
 - El número de eventos asistidos mide fidelidad real con dinero gastado.
 - La asistencia futura te permite excluir a quien ya ha comprado para evitar mensajes redundantes.
+- En «Número de eventos con entrada» decides si cuentan todos los eventos (con o sin alojamiento y transporte) o solo los que elijas.
 
 ## Siguiente paso
 

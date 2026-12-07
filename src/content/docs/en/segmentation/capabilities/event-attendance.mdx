@@ -16,7 +16,7 @@ import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
   "author": { "@type": "Organization", "name": "Nevent", "url": "https://nevent.ai" },
   "publisher": { "@type": "Organization", "name": "Nevent" },
   "datePublished": "2026-06-02",
-  "dateModified": "2026-06-02",
+  "dateModified": "2026-12-07",
   "about": [
     { "@type": "Thing", "name": "Event attendance segmentation" },
     { "@type": "Thing", "name": "Ticket purchase history" },
@@ -53,6 +53,29 @@ This is an important distinction. A fan living in Barcelona may have attended ev
 The number of events is one of the best indicators of loyalty. Imagine you want to create a special campaign for your most loyal fans before releasing general sale: you select fans who have attended three or more of your events in the last two years. That audience will have markedly higher open rates and conversion rates than your database average.
 
 You can also use it the other way round: fans who have only attended one event are "new buyers" and deserve different welcome communications compared to veterans.
+
+## Which events does "Number of events with a ticket" count?
+
+The **Number of events with a ticket** criterion (**Attendance** category) counts how many distinct events the fan holds a valid ticket for, whether or not they checked in. Besides the operator and the number, you choose which events are counted:
+
+- **All events**: counts any event with a ticket. Add-ons are not counted by default; to include them, tick **Also count accommodation and transport**.
+- **Only these events**: counts only the events you pick in the **Choose events** selector.
+
+![Segment editor with the Attendance criterion "Number of events with a ticket", operator "At least", value 2, scope "All events" and the "Also count accommodation and transport" box unticked; on the right, the preview with the estimated members](/images/guias/segmentacion/capacidades/asistencia/paso-1-todos-los-eventos.png)
+
+When you choose **Only these events**, the selector appears with a search box (**Search events**). Each event shows its date, and add-ons carry an **Add-on** mark. You can pick several events at once.
+
+![The "Choose events" selector open with the search box and the list of events with their dates; below it, the warning that at least one event is needed and the preview showing incomplete criteria](/images/guias/segmentacion/capacidades/asistencia/paso-2-elige-los-eventos.png)
+
+Until you pick an event, the criterion is incomplete: the selector shows **Choose at least one event to complete the criterion.** and the preview shows **Incomplete criteria**. Removing the last event from the list does the same: the criterion never widens to all events.
+
+![The "Number of events with a ticket" criterion with "At least" 2 and "Only these events" with three events picked; the preview estimates the members](/images/guias/segmentacion/capacidades/asistencia/paso-3-solo-estos-eventos.png)
+
+:::note[Segments saved before this change]
+Segments that already used this criterion open with **All events** and **Also count accommodation and transport** ticked. If you save them without changing anything, they keep selecting the same people.
+:::
+
+To count editions rather than single events, use the **Number of editions with a ticket** criterion, which counts each edition once and leaves add-ons out.
 
 ## What is "days since last attendance" useful for?
 
