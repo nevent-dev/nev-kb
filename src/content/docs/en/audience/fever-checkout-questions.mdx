@@ -1,0 +1,111 @@
+---
+title: Set up your Fever checkout questions
+diataxis: how-to
+modulo: marketing
+nivel: basic
+needs_screenshots: true
+description: "Choose which Nevent field each answer to your Fever checkout questions goes to, create custom fields from a question and set up marketing consent."
+sidebar:
+  order: 5
+  badge:
+    text: 'New'
+    variant: tip
+faqs:
+  - q: "Is anything saved before I press Save?"
+    a: "No. The table changes are applied all at once when you press “Save”, or none of them if saving fails."
+  - q: "What happens if someone else changed the questions while I was editing?"
+    a: "Nevent tells you someone changed these questions, reads the table again and keeps what you had chosen so you can check it and save again."
+  - q: "Which questions does Nevent never import?"
+    a: "Identity documents, number plates, driver details and full addresses. Nevent discards those answers when it reads them from Fever and doesn't store them."
+---
+
+When your buyers answer questions at the Fever checkout (date of birth, phone, city or questions specific to your event), Nevent reads those answers from your orders. In the **Checkout questions** section of your Fever integration you decide which Nevent field each answer goes to: a fan detail, a custom field or none.
+
+This guide shows how to review the questions table, accept or change what Nevent suggests, create a custom field from a question and set up a question as marketing consent. About 10 minutes.
+
+:::note[Screenshots pending]
+This guide has no screenshots yet: the demo account has no Fever integration. The interface texts quoted here are the ones in the panel.
+:::
+
+## Before you start
+
+You need a Fever integration already connected in your organization. If you don't have one yet, follow [Connect your ticketing platform](/en/audience/connect-your-ticketing-platform/).
+
+Questions appear once Nevent has read Fever orders. Until then, the section shows “Your Fever checkout questions will appear here once Nevent reads your orders.”.
+
+## Step 1: Open the checkout questions
+
+In **Settings → Integrations**, open the menu in the **Actions** column for your Fever integration (the three dots) and choose **Edit**. Scroll down to the **Checkout questions** section.
+
+## Step 2: Review the questions table
+
+Each row is a question from your checkout, with four columns:
+
+| Column | What it shows |
+|---|---|
+| **Question in Fever** | The question text as it appears in Fever. |
+| **Orders** | How many orders carry an answer to that question. |
+| **Data type** | The type of the answers received: Date, Yes/No, Number, Phone, Postal code, Email or Text. If the answers are of several types, you see one tag per type, the most frequent first. |
+| **Nevent field** | The field where the answers are stored. |
+
+Some rows carry a mark next to the field:
+
+- **Suggested**: Nevent chose that field from the question and the type of its answers.
+- **New**: a question Nevent has just found in your orders.
+
+## Step 3: Choose the field for each question
+
+Open the **Nevent field** dropdown in the row. The options are grouped:
+
+- **Fan details**: City, Postal code, Country, Date of birth, Phone, Language and Gender.
+- **Custom fields**: your organization's custom fields and the **Create new custom field** option.
+- **Not imported**: the answers aren't written to any field.
+
+Two links may appear next to the dropdown:
+
+- **Use the suggestion: …** goes back to the field Nevent suggested if you picked another one.
+- **Keep: …**, on a **New** question, accepts the field it already has without changing it.
+
+If some answers don't fit the type of the chosen field, the row says so, for example “3 aren’t dates”.
+
+## Step 4: Save your changes
+
+Press **Save** below the table. A single save applies every change in the table, or none of them if something fails. The changes also apply to the answers Nevent has already read.
+
+When it saves you see “Settings saved.”. If applying it to orders already read doesn't finish at that moment, you see “Applying this change will continue during the next sync.”.
+
+:::caution[If someone changed the table while you were editing]
+If someone else saves changes to these questions while you are editing, you see “Someone changed these questions while you were editing. Check your changes and save again.”. Nevent reads the table again and keeps what you had chosen: check it and press **Save** again.
+:::
+
+## Create a custom field from a question
+
+If no option fits, choose **Create new custom field** in the question's dropdown. The **Create custom field** dialog opens with:
+
+- **Field name**: the name shown in forms and fan profiles.
+- **Data type**: Nevent suggests one based on the answers. The type cannot be changed after the field is created.
+
+If some answers don't fit the chosen type, the dialog tells you how many, for example “2 answers aren’t numbers: they won’t be written to the field and stay stored.”. If the field will be created in several organizations, the dialog says which ones.
+
+Press **Create**. If the organization already has 30 custom fields, or already has a field with that name and a different type, the field isn't created and the dialog explains why.
+
+## Set up a question as marketing consent
+
+If your checkout asks whether the buyer agrees to receive communications, you can use that answer as consent. In the **Marketing consent** block, pick the question in **Choose a question**. For each answer option you see how many **Responses** it has and can give it a **Meaning**: **Yes**, **No** or **Unassigned**. Then tick the **Channels** it applies to (Email, SMS or WhatsApp) and press **Save**.
+
+If the Nevent team set up the consent, you see **Set up by Nevent**. To remove it, press **Remove consent**: consent already applied stays in place.
+
+## Questions Nevent never imports
+
+At the end of the section, the **Never imported** block lists the questions whose answers Nevent discards when it reads them from Fever and doesn't store: identity documents, number plates, driver details and full addresses.
+
+## Where you see the imported data
+
+- In the fan profile, the phone, date of birth and custom fields that come from Fever carry a mark with their source: the question and the order date.
+- In **Settings → Custom fields**, the **Source** column shows which fields an integration writes. If you delete one of those fields, Nevent warns you first.
+
+## Next step
+
+- [Connect your ticketing platform](/en/audience/connect-your-ticketing-platform/) to review or change the Fever connection.
+- [What each ticketing provider sends](/en/audience/what-each-ticketing-provider-sends/) to see what each provider brings in.
+- [A fan's profile](/en/audience/manage-a-fan-profile/) to see where this data appears.

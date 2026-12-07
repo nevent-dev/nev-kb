@@ -1,0 +1,115 @@
+---
+title: Configura las preguntas de compra de Fever
+diataxis: how-to
+modulo: marketing
+nivel: basic
+needs_screenshots: true
+sinonimos:
+  - "preguntas de compra"
+  - "preguntas del checkout de Fever"
+  - "respuestas de Fever en la ficha del fan"
+description: "Decide a qué campo de Nevent va cada respuesta a las preguntas de compra de Fever, crea campos personalizados desde una pregunta y configura el consentimiento."
+sidebar:
+  order: 5
+  badge:
+    text: 'Nuevo'
+    variant: tip
+faqs:
+  - q: "¿Se guarda algo hasta que pulso Guardar?"
+    a: "No. Los cambios de la tabla se aplican todos a la vez al pulsar «Guardar», o ninguno si el guardado falla."
+  - q: "¿Qué pasa si otra persona cambió las preguntas mientras yo editaba?"
+    a: "Nevent te avisa de que alguien cambió estas preguntas, vuelve a leer la tabla y conserva lo que habías elegido para que lo revises y guardes otra vez."
+  - q: "¿Qué preguntas no importa nunca Nevent?"
+    a: "Documentos de identidad, matrículas, datos del conductor y direcciones completas. Nevent descarta esas respuestas al leerlas de Fever y no las guarda."
+---
+
+Cuando tus compradores responden preguntas en el checkout de Fever (fecha de nacimiento, teléfono, ciudad o preguntas propias de tu evento), Nevent lee esas respuestas de tus pedidos. En la sección **Preguntas de compra** de tu integración con Fever decides a qué campo de Nevent va cada respuesta: un dato del fan, un campo personalizado o ninguno.
+
+En esta guía verás cómo revisar la tabla de preguntas, aceptar o cambiar lo que propone Nevent, crear un campo personalizado desde una pregunta y configurar una pregunta como consentimiento de marketing. Unos 10 minutos.
+
+:::note[Capturas pendientes]
+Esta guía todavía no tiene capturas: la cuenta de demostración no tiene una integración con Fever. Los textos de la interfaz que aparecen aquí son los del panel.
+:::
+
+## Antes de empezar
+
+Necesitas una integración con Fever ya conectada en tu organización. Si todavía no la tienes, sigue [Conecta tu ticketera a Nevent](/audiencia/conecta-tu-ticketera).
+
+Las preguntas aparecen cuando Nevent ya ha leído pedidos de Fever. Hasta entonces, la sección muestra «Las preguntas de compra de Fever aparecerán aquí cuando Nevent lea tus pedidos.».
+
+## Paso 1: Abre las preguntas de compra
+
+En **Configuración → Integraciones**, abre el menú de la columna **Acciones** de tu integración con Fever (los tres puntos) y elige **Editar**. Baja hasta la sección **Preguntas de compra**.
+
+## Paso 2: Revisa la tabla de preguntas
+
+Cada fila es una pregunta de tu checkout, con cuatro columnas:
+
+| Columna | Qué muestra |
+|---|---|
+| **Pregunta en Fever** | El texto de la pregunta tal como aparece en Fever. |
+| **Pedidos** | Cuántos pedidos traen respuesta a esa pregunta. |
+| **Tipo de dato** | El tipo de las respuestas recibidas: Fecha, Sí/No, Número, Teléfono, Código postal, Email o Texto. Si las respuestas son de varios tipos, verás una etiqueta por tipo, el más frecuente primero. |
+| **Campo en Nevent** | El campo donde se guardan las respuestas. |
+
+Algunas filas llevan una marca junto al campo:
+
+- **Propuesto**: Nevent eligió ese campo por la pregunta y el tipo de sus respuestas.
+- **Nueva**: es una pregunta que Nevent acaba de encontrar en tus pedidos.
+
+## Paso 3: Elige el campo de cada pregunta
+
+Abre el desplegable **Campo en Nevent** de la fila. Las opciones están agrupadas:
+
+- **Datos del fan**: Ciudad, Código postal, País, Fecha de nacimiento, Teléfono, Idioma y Género.
+- **Campos personalizados**: los campos personalizados de tu organización y la opción **Crear nuevo campo personalizado**.
+- **Sin importar**: las respuestas no se escriben en ningún campo.
+
+Junto al desplegable pueden aparecer dos enlaces:
+
+- **Usar la propuesta: …** vuelve al campo que propuso Nevent si has elegido otro.
+- **Mantener: …**, en una pregunta **Nueva**, acepta el campo que ya tiene sin cambiarlo.
+
+Si algunas respuestas no encajan con el tipo del campo elegido, la fila lo indica, por ejemplo «3 no son fechas».
+
+## Paso 4: Guarda los cambios
+
+Pulsa **Guardar** debajo de la tabla. Un solo guardado aplica todos los cambios de la tabla, o ninguno si algo falla. Los cambios se aplican también a las respuestas que Nevent ya leyó.
+
+Al guardar verás «Configuración guardada.». Si la aplicación sobre los pedidos ya leídos no termina en ese momento, verás «La aplicación continuará en la próxima sincronización.».
+
+:::caution[Si alguien cambió la tabla mientras editabas]
+Si otra persona guarda cambios en estas preguntas mientras tú editas, verás «Alguien cambió estas preguntas mientras editabas. Revisa tus cambios y vuelve a guardar.». Nevent vuelve a leer la tabla y conserva lo que habías elegido: revísalo y pulsa **Guardar** otra vez.
+:::
+
+## Crea un campo personalizado desde una pregunta
+
+Si ninguna opción encaja, elige **Crear nuevo campo personalizado** en el desplegable de la pregunta. Se abre el diálogo **Crear campo personalizado** con:
+
+- **Nombre del campo**: el nombre con el que aparecerá en los formularios y en las fichas.
+- **Tipo de dato**: Nevent propone uno según las respuestas. El tipo no se puede cambiar después de crear el campo.
+
+Si algunas respuestas no caben en el tipo elegido, el diálogo te dice cuántas, por ejemplo «2 respuestas no son números: no se escribirán en el campo y seguirán guardadas.». Si el campo se va a crear en varias organizaciones, el diálogo indica en cuáles.
+
+Pulsa **Crear**. Si la organización ya tiene 30 campos personalizados, o ya tiene un campo con ese nombre y otro tipo, el campo no se crea y el diálogo te lo explica.
+
+## Configura una pregunta como consentimiento de marketing
+
+Si tu checkout pregunta si el comprador acepta recibir comunicaciones, puedes usar esa respuesta como consentimiento. En el bloque **Consentimiento de marketing**, elige la pregunta en **Elegir pregunta**. Para cada opción de respuesta verás cuántas **Respuestas** tiene y podrás asignarle un **Significado**: **Sí**, **No** o **Sin asignar**. Después marca los **Canales** a los que se aplica (Email, SMS o WhatsApp) y pulsa **Guardar**.
+
+Si el consentimiento lo dejó configurado el equipo de Nevent, verás **Configurado por Nevent**. Para retirarlo, pulsa **Quitar consentimiento**: los consentimientos ya aplicados se conservan.
+
+## Preguntas que Nevent nunca importa
+
+Al final de la sección, el bloque **Nunca se importan** lista las preguntas cuyas respuestas Nevent descarta al leerlas de Fever y no guarda: documentos de identidad, matrículas, datos del conductor y direcciones completas.
+
+## Dónde ves los datos importados
+
+- En la ficha del fan, el teléfono, la fecha de nacimiento y los campos personalizados que vienen de Fever llevan una marca con su origen: la pregunta y la fecha del pedido.
+- En **Configuración → Campos personalizados**, la columna **Origen** indica qué campos escribe una integración. Si borras uno de esos campos, Nevent te avisa antes.
+
+## Siguiente paso
+
+- [Conecta tu ticketera a Nevent](/audiencia/conecta-tu-ticketera) para revisar o cambiar la conexión con Fever.
+- [Qué datos envía cada ticketera](/audiencia/que-datos-envia-cada-ticketera) para ver qué trae cada proveedor.
+- [Consulta y gestiona el perfil de un fan](/audiencia/gestion-de-fans) para ver dónde aparecen estos datos.
