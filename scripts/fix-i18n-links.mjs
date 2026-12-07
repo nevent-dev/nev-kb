@@ -214,6 +214,7 @@ const ROUTE_ES_TO_EN_OVERRIDE = {
 	'analitica/como-se-cuenta-un-fan-y-una-venta': 'analytics/how-fans-and-sales-are-counted',
 	'audiencia/campos-de-importacion': 'audience/import-fields',
 	'audiencia/importar-artistas': 'audience/import-artists',
+	'audiencia/preguntas-de-compra-de-fever': 'audience/fever-checkout-questions',
 	'audiencia/que-datos-envia-cada-ticketera': 'audience/what-each-ticketing-provider-sends',
 	'organizacion/crea-una-marca-con-su-propio-dominio': 'organization/create-a-brand-with-its-own-domain',
 	'organizacion/estructura-de-tu-organizacion': 'organization/your-organization-structure',

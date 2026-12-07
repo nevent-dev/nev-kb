@@ -308,6 +308,7 @@ export default defineConfig({
 						{ label: 'A fan\'s profile', link: '/en/audience/manage-a-fan-profile/' },
 						{ label: 'Explore your audience', link: '/en/audience/explore-your-audience/' },
 						{ label: 'Connect your ticketing platform', link: '/en/audience/connect-your-ticketing-platform/' },
+						{ label: 'Set up your Fever checkout questions', link: '/en/audience/fever-checkout-questions/' },
 						{ label: 'Why connect your ticketing platform', link: '/en/audience/why-connect-your-ticketing-platform/' },
 						{ label: 'If your ticketing platform isn\'t integrated', link: '/en/audience/ticketing-platform-not-integrated/' },
 						{ label: 'How Nevent understands your audience', link: '/en/audience/how-nevent-understands-your-audience/' },
