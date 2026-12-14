@@ -29,6 +29,7 @@ Use it as a quick reference before connecting a data source, so you know in adva
 | CASFID | Cashless | Authentication token and event mapping (CASFID event ID linked to a Nevent event ID) |
 | XCEED | Ticketing | API Key |
 | Fever | Ticketing | Username (email) and password |
+| Platinumlist | Ticketing | Email and password of the Platinumlist account that gives access to your events |
 
 :::note[Note]
 These credentials are provided by your ticketing or cashless provider, usually from their own panel or through their support team. Nevent doesn't generate them for you.
@@ -36,9 +37,24 @@ These credentials are provided by your ticketing or cashless provider, usually f
 
 ## What each category provides
 
-**Ticketing.** These are the ticket-selling providers: Onebox, Fourvenues, Enterticket, Covermanager, DICE, XCEED and Fever. When you connect them, Nevent brings the sales and attendee data generated on each one into your audience.
+**Ticketing.** These are the ticket-selling providers: Onebox, Fourvenues, Enterticket, Covermanager, DICE, XCEED, Fever and Platinumlist. When you connect them, Nevent brings the sales and attendee data generated on each one into your audience.
 
 **Cashless.** CASFID belongs to this category. It syncs consumption transactions within the venue (balance top-ups, payments with a cashless wristband or card), not ticket sales. It also requires an extra configuration step: mapping each CASFID event to its corresponding event in Nevent.
+
+## Platinumlist
+
+Platinumlist brings your events, purchases, tickets and check-ins into Nevent so you can use them in your segments and campaigns.
+
+When you connect it, the form asks for two fields:
+
+- **Email:** the email of the Platinumlist account that gives access to your events.
+- **Password:** that account's password. If you change it in Platinumlist, change it in Nevent too.
+
+![New integration form for Platinumlist with the provider description and the required Email and Password fields, with the Cancel and Create integration buttons](/images/guias/audiencia/referencia-integraciones/formulario-platinumlist.png)
+
+:::note[Note]
+Nevent only reads data from Platinumlist. Even if the account you connect can validate tickets, Nevent never does.
+:::
 
 ## How to reach this screen
 
