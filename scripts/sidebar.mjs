@@ -153,7 +153,7 @@ const GROUP_DEFS = [
     subgroups: [
       { label: 'Métricas', match: (slug) => ANALITICA_METRICAS.has(slug) },
       { label: 'Casos', match: (slug) => isUnder(slug, 'analitica/casos') },
-      { label: 'Métricas de un club', match: (slug) => isUnder(slug, 'analitica/club') },
+      { label: 'Métricas clave', match: (slug) => isUnder(slug, 'analitica/metricas-clave') },
     ],
   },
   {
